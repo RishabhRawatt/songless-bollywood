@@ -1,0 +1,85 @@
+/*
+ * Design tokens from docs/06-design-direction.md. Values are committed now so
+ * the palette lives in one place; the interface that uses them is Phase 3.
+ */
+:root {
+  color-scheme: light;
+
+  --paper: #efe6d2;
+  --ink: #1f1b16;
+  --marigold: #f2a81d;
+  --vermilion: #d2321e;
+  --peacock: #0e6e6e;
+  --tape: #3a322a;
+
+  --verdict-correct: var(--marigold);
+  --verdict-same-film: var(--marigold);
+  --verdict-same-singer: var(--peacock);
+  --verdict-wrong: var(--vermilion);
+  --verdict-skipped: #c9bfa8;
+
+  /* Phase 3 loads Khand, Mulish and Anek Devanagari. Stacks degrade sanely. */
+  --font-display: 'Khand', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.55;
+}
+
+.scaffold {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+.scaffold h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 9vw, 4rem);
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5rem;
+}
+
+.scaffold h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: 2rem 0 0.25rem;
+}
+
+.lede {
+  margin-top: 0;
+}
+
+.mono,
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.warn {
+  border-left: 3px solid var(--vermilion);
+  padding-left: 0.75rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--peacock);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "_comment": "Seed catalog. Audio is filled in by the resolver after a human approves each clip - see docs/04-audio-sources.md. Songs without an audio block are never served as answers. Deliberately includes same-film and same-singer pairs (Ae Dil Hai Mushkil, Yeh Jawaani Hai Deewani, Bajirao Mastani) so verdict precedence can be tested with real data.",
+  "songs": [
+    {
+      "songId": "tum-hi-ho-aashiqui-2",
+      "title": "Tum Hi Ho",
+      "film": "Aashiqui 2",
+      "year": 2013,
+      "singers": ["Arijit Singh"],
+      "musicDirector": "Mithoon",
+      "aliases": ["tum hi ho aashiqui"],
+      "popularity": 1
+    },
+    {
+      "songId": "kal-ho-naa-ho-kal-ho-naa-ho",
+      "title": "Kal Ho Naa Ho",
+      "film": "Kal Ho Naa Ho",
+      "year": 2003,
+      "singers": ["Sonu Nigam"],
+      "musicDirector": "Shankar-Ehsaan-Loy",
+      "aliases": ["kal ho na ho"],
+      "popularity": 2
+    },
+    {
+      "songId": "chaiyya-chaiyya-dil-se",
+      "title": "Chaiyya Chaiyya",
+      "film": "Dil Se",
+      "year": 1998,
+      "singers": ["Sukhwinder Singh", "Sapna Awasthi"],
+      "musicDirector": "A R Rahman",
+      "aliases": ["chhaiya chhaiya", "chaiya chaiya"],
+      "popularity": 3
+    },
+    {
+      "songId": "tujhe-dekha-to-dilwale-dulhania-le-jayenge",
+      "title": "Tujhe Dekha To Ye Jaana Sanam",
+      "film": "Dilwale Dulhania Le Jayenge",
+      "year": 1995,
+      "singers": ["Kumar Sanu", "Lata Mangeshkar"],
+      "musicDirector": "Jatin-Lalit",
+      "aliases": ["tujhe dekha to", "ddlj"],
+      "popularity": 4
+    },
+    {
+      "songId": "kajra-re-bunty-aur-babli",
+      "title": "Kajra Re",
+      "film": "Bunty Aur Babli",
+      "year": 2005,
+      "singers": ["Alisha Chinai", "Shankar Mahadevan", "Javed Ali"],
+      "musicDirector": "Shankar-Ehsaan-Loy",
+      "aliases": ["kajrare"],
+      "popularity": 5
+    },
+    {
+      "songId": "pehla-nasha-jo-jeeta-wohi-sikandar",
+      "title": "Pehla Nasha",
+      "film": "Jo Jeeta Wohi Sikandar",
+      "year": 1992,
+      "singers": ["Udit Narayan", "Sadhana Sargam"],
+      "musicDirector": "Jatin-Lalit",
+      "aliases": ["pehla nasha pehla khumar"],
+      "popularity": 6
+    },
+    {
+      "songId": "gulabi-aankhen-the-train",
+      "title": "Gulabi Aankhen",
+      "film": "The Train",
+      "year": 1970,
+      "singers": ["Mohammed Rafi"],
+      "musicDirector": "R D Burman",
+      "aliases": ["gulabi ankhen"],
+      "popularity": 7
+    },
+    {
+      "songId": "zindagi-ek-safar-hai-suhana-andaz",
+      "title": "Zindagi Ek Safar Hai Suhana",
+      "film": "Andaz",
+      "year": 1971,
+      "singers": ["Kishore Kumar"],
+      "musicDirector": "Shankar-Jaikishan",
+      "aliases": ["zindagi ek safar"],
+      "popularity": 8
+    },
+    {
+      "songId": "channa-mereya-ae-dil-hai-mushkil",
+      "title": "Channa Mereya",
+      "film": "Ae Dil Hai Mushkil",
+      "year": 2016,
+      "singers": ["Arijit Singh"],
+      "musicDirector": "Pritam",
+      "aliases": ["chana meriya"],
+      "popularity": 9
+    },
+    {
+      "songId": "ae-dil-hai-mushkil-ae-dil-hai-mushkil",
+      "title": "Ae Dil Hai Mushkil",
+      "film": "Ae Dil Hai Mushkil",
+      "year": 2016,
+      "singers": ["Arijit Singh"],
+      "musicDirector": "Pritam",
+      "aliases": ["adhm"],
+      "popularity": 10
+    },
+    {
+      "songId": "kun-faya-kun-rockstar",
+      "title": "Kun Faya Kun",
+      "film": "Rockstar",
+      "year": 2011,
+      "singers": ["A R Rahman", "Javed Ali", "Mohit Chauhan"],
+      "musicDirector": "A R Rahman",
+      "aliases": ["kun faaya kun"],
+      "popularity": 11
+    },
+    {
+      "songId": "ilahi-yeh-jawaani-hai-deewani",
+      "title": "Ilahi",
+      "film": "Yeh Jawaani Hai Deewani",
+      "year": 2013,
+      "singers": ["Arijit Singh"],
+      "musicDirector": "Pritam",
+      "aliases": ["ilaahi", "yjhd"],
+      "popularity": 12
+    },
+    {
+      "songId": "badtameez-dil-yeh-jawaani-hai-deewani",
+      "title": "Badtameez Dil",
+      "film": "Yeh Jawaani Hai Deewani",
+      "year": 2013,
+      "singers": ["Benny Dayal", "Shefali Alvares"],
+      "musicDirector": "Pritam",
+      "aliases": ["badtameez dil maane na"],
+      "popularity": 13
+    },
+    {
+      "songId": "kabira-yeh-jawaani-hai-deewani",
+      "title": "Kabira",
+      "film": "Yeh Jawaani Hai Deewani",
+      "year": 2013,
+      "singers": ["Tochi Raina", "Rekha Bhardwaj"],
+      "musicDirector": "Pritam",
+      "aliases": ["kabira encore"],
+      "popularity": 14
+    },
+    {
+      "songId": "deewani-mastani-bajirao-mastani",
+      "title": "Deewani Mastani",
+      "film": "Bajirao Mastani",
+      "year": 2015,
+      "singers": ["Shreya Ghoshal"],
+      "musicDirector": "Sanjay Leela Bhansali",
+      "aliases": ["diwani mastani"],
+      "popularity": 15
+    },
+    {
+      "songId": "malhari-bajirao-mastani",
+      "title": "Malhari",
+      "film": "Bajirao Mastani",
+      "year": 2015,
+      "singers": ["Vishal Dadlani"],
+      "musicDirector": "Sanjay Leela Bhansali",
+      "aliases": [],
+      "popularity": 16
+    },
+    {
+      "songId": "jashn-e-bahaaraa-jodhaa-akbar",
+      "title": "Jashn-E-Bahaaraa",
+      "film": "Jodhaa Akbar",
+      "year": 2008,
+      "singers": ["Javed Ali"],
+      "musicDirector": "A R Rahman",
+      "aliases": ["jashn e bahara"],
+      "popularity": 17
+    },
+    {
+      "songId": "bekhayali-kabir-singh",
+      "title": "Bekhayali",
+      "film": "Kabir Singh",
+      "year": 2019,
+      "singers": ["Sachet Tandon"],
+      "musicDirector": "Sachet-Parampara",
+      "aliases": ["bekhayali mein bhi"],
+      "popularity": 18
+    }
+  ]
+}
