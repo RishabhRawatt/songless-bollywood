@@ -112,6 +112,8 @@ export const errorCodeSchema = z.enum([
   'GAME_FINISHED',
   'UNKNOWN_SONG',
   'UPSTREAM_AUDIO',
+  /** Cover art, which is decorative — distinct from audio, which is the game. */
+  'UPSTREAM_ARTWORK',
   'RATE_LIMITED',
   'INTERNAL',
 ]);

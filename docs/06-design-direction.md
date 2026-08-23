@@ -1,9 +1,12 @@
 # 06 · Design direction
 
-> Status: proposed · Last updated 2026-08-21
+> Status: proposed · Last updated 2026-08-23
 >
 > This is the visual thesis, not built code. Phase 3 implements it. Reviewing it
 > before then is cheap; changing it after the UI is built is not.
+>
+> One exception: the reveal dialog is built, and it departs from the thesis. See
+> "Built ahead of this document" below before Phase 3 touches it.
 
 ## The thesis
 
@@ -36,10 +39,17 @@ and slightly misregistered.
 | `vermilion` | `#D2321E` | Wrong — the red verdict, and the record dot |
 | `peacock` | `#0E6E6E` | Right singer — the blue verdict |
 | `tape` | `#3A322A` | Reel window, exposed tape |
+| `leaf` | `#1A7A4A` | Correct — the one colour from outside the ink set |
 
-Correct is not a sixth colour: it is `marigold` at full saturation filling the
-whole row with `paper` text knocked out, so the win reads as a stamp rather than
-a status pill.
+Correct was specified here as `marigold` at full saturation, on the theory that a
+cassette inlay has four process inks and a fifth is a cheat. That lost an argument with
+the built game on 2026-08-23: marigold was already the same-film verdict, so the two
+outcomes that matter most read as the same colour, and green is what a player expects a
+right answer to be. `leaf` is the exception, and it is only used for correct.
+
+The win should still read as a stamp rather than a status pill — a full-saturation fill
+with `paper` text knocked out — which is Phase 3's to build. The provisional rows tint
+at 16% and colour the left rule.
 
 **Type** — three roles, none of them a default.
 
@@ -88,6 +98,39 @@ is the thing someone would describe to a friend.
 
 The numbering on the guess rows is justified here in a way it usually is not:
 attempts genuinely are a sequence, and a track listing genuinely is numbered.
+
+## Built ahead of this document: the reveal spins a record
+
+Phase 1 built one screen this document did not plan. Finishing a game opens a dialog
+with the album cover, a vinyl record turning out from behind the sleeve, and the whole
+30-second preview instead of the 8 seconds the game allowed —
+`apps/web/src/components/RecordDialog.tsx`, styled provisionally in `tokens.css` like
+the rest of Phase 1.
+
+The record was asked for and agreed on 2026-08-23, and it contradicts the signature
+element above: a cassette inlay has a reel, not a disc. That is recorded here rather
+than left for Phase 3 to trip over, with the argument on both sides.
+
+- **For the record.** A spinning disc reads as "music is playing" to anyone, with no
+  context needed; a spinning reel needs its inlay card around it before it reads as
+  anything. The reveal is also the one moment that is about the song rather than about
+  the puzzle, so borrowing an object from outside the inlay is defensible exactly
+  there and nowhere else.
+- **For the reel.** The reel window is the signature, and a signature absent from the
+  game's best moment is not much of one. There is a version of this where the sleeve
+  is a J-card and the disc is a spool taking up tape: same motion, same reading, one
+  visual language.
+
+Phase 3 picks one, deliberately. The behaviour underneath is not what is in question:
+the dialog is where the full clip plays, the disc turns only while it is playing, and
+it does not turn at all under `prefers-reduced-motion`.
+
+Confetti arrived with it and stays — a burst in the four process inks, fired once on a
+correct guess. A loss opens the same dialog, because the song is worth hearing either
+way, and prints "Out of attempts." with no confetti and no celebration. Nothing here
+renders before the server has said the game is over; the cover art in particular is
+the film's title in picture form, which is why it comes from a route that refuses to
+serve a game still in progress (`docs/05-api-contract.md`).
 
 ## Motion
 

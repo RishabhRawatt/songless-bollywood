@@ -12,8 +12,11 @@
   --vermilion: #d2321e;
   --peacock: #0e6e6e;
   --tape: #3a322a;
+  /* The one colour not from cassette process printing. Correct has to read as
+     correct, and marigold could not do that while same-film was also marigold. */
+  --leaf: #1a7a4a;
 
-  --verdict-correct: var(--marigold);
+  --verdict-correct: var(--leaf);
   --verdict-same-film: var(--marigold);
   --verdict-same-singer: var(--peacock);
   --verdict-wrong: var(--vermilion);
@@ -115,7 +118,7 @@ body {
 }
 
 /* The colour is a reinforcement, never the message: docs/06-design-direction.md
-   requires the verdict word, and correct and same-film share the same marigold. */
+   requires the verdict word regardless, since same-film and wrong are one hue apart. */
 .attempt--correct,
 .attempt--same_film,
 .attempt--same_singer,
@@ -237,6 +240,237 @@ body {
   align-items: center;
   gap: 0.5rem;
   margin-top: 1rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * The reveal dialog. Provisional like everything else above it: Phase 3 owns the
+ * real thing, and docs/06-design-direction.md records that this deliberately uses a
+ * record rather than the cassette reel it otherwise commits to.
+ *
+ * The <dialog> itself is the whole viewport and transparent — the card inside it is
+ * what looks like a dialog. That is what lets the confetti canvas cover the screen
+ * rather than being clipped to the card, and it makes "click outside to close" a
+ * plain target check.
+ * --------------------------------------------------------------------------- */
+.record[open] {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* A literal rather than var(--ink): custom properties only started inheriting into
+   ::backdrop in recent browsers, and this is the one place that would silently fall
+   back to transparent. */
+.record::backdrop {
+  background: rgb(31 27 22 / 78%);
+}
+
+.record__confetti {
+  position: absolute;
+  inset: 0;
+  /* Above the card, not merely on the backdrop around it. On a phone the card is
+     nearly the full width, so a canvas painted under it is a burst nobody sees.
+     pointer-events: none is what keeps that safe. */
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.record__card {
+  position: relative;
+  z-index: 1;
+  /* Its own stacking context, so nothing inside it (the sleeve, say) can climb over
+     the confetti canvas. */
+  isolation: isolate;
+  width: min(23rem, 100% - 2rem);
+  max-height: calc(100% - 2rem);
+  /* x hidden deliberately, not for tidiness: the disc is a square, a rotating square's
+     bounding box grows by 41%, and scrollable overflow counts the rotated box — so an
+     auto x-overflow makes a scrollbar that appears and vanishes twice per turn. */
+  overflow: hidden auto;
+  padding: 1rem;
+  background: var(--paper);
+  border: 2px solid var(--tape);
+  border-radius: 2px;
+  box-shadow: 0 1.25rem 2.5rem rgb(31 27 22 / 35%);
+}
+
+/* Sleeve and disc side by side, the disc pulled back under the sleeve so it reads as
+   coming out of it. Percentages so it scales down to a 360px screen intact. */
+.record__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.record__sleeve {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  width: 56%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid var(--tape);
+  box-shadow: 0.15rem 0.15rem 0 var(--tape);
+}
+
+.record__cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* No cover art: an inlay card printed with the title, rather than a broken image. */
+.record__cover--drawn {
+  display: grid;
+  align-content: center;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  text-align: center;
+  background: var(--paper);
+}
+
+.record__drawn-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.record__drawn-film {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.record__disc {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  /* Sized so the rotated bounding box (×1.41) stays inside the sleeve's height and
+     inside the card's padding box. Bigger than this and the spin starts pushing the
+     card's own scroll area around. */
+  width: 40%;
+  aspect-ratio: 1;
+  /* Negative margin, so the disc sits half behind the sleeve. */
+  margin-left: -13%;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      #2b2621 0 1.5px,
+      #17130f 1.5px 3.5px
+    ),
+    #17130f;
+  box-shadow: 0 0.2rem 0.6rem rgb(31 27 22 / 45%);
+}
+
+.record__label {
+  position: absolute;
+  inset: 33%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--marigold);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink);
+}
+
+/* The spindle hole. */
+.record__label::after {
+  content: '';
+  position: absolute;
+  width: 14%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+@keyframes record-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.record__stage--spinning .record__disc {
+  animation: record-spin 1.8s linear infinite;
+}
+
+/* Explicit rather than leaning on the global rule at the bottom of this file: an
+   infinite animation squashed to 0.01ms still repaints. docs/06-design-direction.md
+   puts this in the quality floor. */
+@media (prefers-reduced-motion: reduce) {
+  .record__stage--spinning .record__disc {
+    animation: none;
+  }
+}
+
+/* The card supplies its own separation, so the reveal drops its rule — and sets a
+   step smaller, because in here it is one part of a dialog rather than the page. */
+.record__card .reveal {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+  font-size: 0.95rem;
+}
+
+.record__card .reveal h2 {
+  font-size: 1.4rem;
+}
+
+.record__card .reveal__song {
+  font-size: 1.05rem;
+}
+
+.record__card .reveal p {
+  margin-bottom: 0.5rem;
+}
+
+.record__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1rem 0 0.75rem;
+}
+
+.record__controls .button {
+  min-height: 44px;
+}
+
+.record__time {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+.record__progress {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--tape) 20%, transparent);
+}
+
+.record__progress-played {
+  height: 100%;
+  background: var(--peacock);
+  /* Matched to the hook's tick, so four updates a second read as one movement. */
+  transition: width 250ms linear;
 }
 
 .mono,

@@ -5,8 +5,8 @@ import type { Attempt } from '@bs/shared';
  * The six rows. Each one shows how much audio that attempt had and what came of it.
  *
  * Every used row prints the verdict word beside its colour, because
- * docs/06-design-direction.md forbids colour-only meaning and because
- * --verdict-correct and --verdict-same-film are intentionally the same marigold.
+ * docs/06-design-direction.md forbids colour-only meaning — same-film's marigold and
+ * wrong's vermilion are one hue apart for a red-green deficient player.
  */
 export function AttemptList({
   attempts,

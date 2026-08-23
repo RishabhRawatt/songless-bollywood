@@ -1,9 +1,10 @@
-import { useMemo } from 'react';
-import { MAX_STAGE_MS, unlockedMsFor } from '@bs/shared';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { didWin, unlockedMsFor } from '@bs/shared';
 import { useCatalog } from '../hooks/use-catalog';
 import { useGame } from '../hooks/use-game';
 import { useSnippetPlayer } from '../hooks/use-snippet-player';
 import { AttemptList } from './AttemptList';
+import { RecordDialog } from './RecordDialog';
 import { Reveal } from './Reveal';
 import { SongSearch } from './SongSearch';
 
@@ -29,11 +30,35 @@ export function Game() {
   const state = game.state;
   const attemptsUsed = state?.attempts.length ?? 0;
   const finished = state?.finished ?? false;
-  const won = state?.attempts.at(-1)?.verdict === 'CORRECT';
+  const won = didWin(state?.attempts ?? []);
 
-  // Once it is over the whole unlocked window opens up, because there is nothing
-  // left to protect and the song is worth hearing.
-  const unlockedMs = finished ? MAX_STAGE_MS : unlockedMsFor(attemptsUsed);
+  const unlockedMs = unlockedMsFor(attemptsUsed);
+
+  const [revealOpen, setRevealOpen] = useState(false);
+  const openedForRef = useRef<string | null>(null);
+  const sawLiveGameRef = useRef(false);
+
+  // The dialog opens itself once per game *finished while the page was open*, and
+  // dismissing it is final until the player asks for it again.
+  //
+  // The "while the page was open" part is the point of sawLiveGameRef: reloading after
+  // today's song is already solved restores a finished game, and greeting someone who
+  // came back to check what the song was with a modal that starts playing music is not
+  // a celebration. They get the inline reveal and the button.
+  useEffect(() => {
+    if (state === null) return;
+    if (!finished) {
+      sawLiveGameRef.current = true;
+      setRevealOpen(false);
+      return;
+    }
+    if (!sawLiveGameRef.current || state.answer === null) return;
+    // Keyed on the token rather than the song, so the same song coming up again in
+    // practice still gets its moment.
+    if (openedForRef.current === state.sessionToken) return;
+    openedForRef.current = state.sessionToken;
+    setRevealOpen(true);
+  }, [finished, state]);
 
   return (
     <main className="game">
@@ -59,10 +84,17 @@ export function Game() {
           disabled={player.status !== 'ready' && player.status !== 'playing'}
           onClick={() => {
             if (player.status === 'playing') player.stop();
+            // Once it is over the cap comes off entirely: there is nothing left to
+            // protect and the song is worth hearing to the end.
+            else if (finished) player.playFull();
             else player.play(unlockedMs);
           }}
         >
-          {player.status === 'playing' ? '■ Stop' : `▶ Play ${unlockedMs / 1000}s`}
+          {player.status === 'playing'
+            ? '■ Stop'
+            : finished
+              ? '▶ Play the whole clip'
+              : `▶ Play ${unlockedMs / 1000}s`}
         </button>
 
         <p className="player__status" role="status">
@@ -73,7 +105,7 @@ export function Game() {
               : player.status === 'failed'
                 ? 'That clip failed to download.'
                 : finished
-                  ? 'Full snippet unlocked.'
+                  ? 'Full clip unlocked.'
                   : `${String(attemptsUsed)} of 6 attempts used.`}
         </p>
 
@@ -114,10 +146,27 @@ export function Game() {
           <Reveal answer={state.answer} attemptsUsed={attemptsUsed} won={won} />
           <p className="game__again">
             {state.mode === 'daily' ? 'Come back tomorrow for the next song. ' : ''}
+            <button type="button" className="button" onClick={() => setRevealOpen(true)}>
+              Show the record
+            </button>{' '}
             <button type="button" className="button" onClick={game.startPractice}>
               Play a practice round
             </button>
           </p>
+
+          {revealOpen ? (
+            <RecordDialog
+              answer={state.answer}
+              attemptsUsed={attemptsUsed}
+              won={won}
+              // Built from the *current* token, not game.audioUrl's pinned first one:
+              // the artwork route refuses a token whose game is not over, and the
+              // first token of a game has no attempts on it at all.
+              artworkUrl={`/api/artwork/${encodeURIComponent(state.sessionToken)}`}
+              player={player}
+              onClose={() => setRevealOpen(false)}
+            />
+          ) : null}
         </>
       ) : null}
     </main>

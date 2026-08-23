@@ -20,7 +20,11 @@ each guess earned; it is never told which song is correct until the game ends.
 It proxies the audio. A direct iTunes or Deezer URL contains the artist and track
 in the path, so the answer would be visible in the network tab before the first
 guess. The client instead requests `/api/audio/:sessionToken`, and the server
-streams the bytes with no identifying headers.
+streams the bytes with no identifying headers. Cover art for the reveal goes through
+the same kind of route for the same reason, plus one of its own:
+`/api/artwork/:sessionToken` serves nothing until that token's game is over, because a
+soundtrack cover has the film's title printed across it. `docs/05-api-contract.md` has
+the gate and why a live game gets a flat 404.
 
 It avoids CORS. Preview endpoints are not guaranteed to send permissive CORS
 headers, and we need `crossOrigin` access to decode the clip into an
@@ -186,6 +190,14 @@ dev asks twice.
 Together that keeps upstream requests to roughly one per song ever, which matters
 because these are free endpoints and we should not hammer them. The proxy route also
 sends a long `Cache-Control`, so in practice the browser stops asking too.
+
+Cover art is cached the same way and reads as a sibling of the audio cache — same path
+guard, same sidecar, same atomic rename, same one-fetch-per-song dedupe — in its own
+directory, `apps/api/.artwork-cache/`, so "clear the cache" is never an ambiguous
+instruction. What it holds is one image per song: the 600px rendition of whatever
+`artworkUrl100` an iTunes `lookup` on the stored `providerTrackId` returns. It only
+ever fills on a finished game, so everything in it is an answer someone has already
+seen. Nothing about artwork is stored in `catalog.json`.
 
 ## Failure modes worth designing for
 

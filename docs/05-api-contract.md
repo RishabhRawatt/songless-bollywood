@@ -2,7 +2,7 @@
 
 > Status: implemented v1 · Last updated 2026-08-23
 
-All responses are JSON except the audio proxy. All durations are integer
+All responses are JSON except the two media proxies. All durations are integer
 milliseconds. Request and response shapes live in `packages/shared/src/types.ts`
 and are validated with zod at the server boundary. If a shape here and a type
 there disagree, the type wins and this file gets fixed.
@@ -66,6 +66,41 @@ names the one song this request may have.
 The 502 is the ordinary one. Preview URLs are ephemeral CDN links that rot, so this
 is the failure the interface is actually designed around: it shows "that clip
 failed to download" with a retry, and the player can still guess or skip.
+
+## `GET /api/artwork/:sessionToken`
+
+The cover art for that session's song, for the reveal. Same disk cache, same
+one-sentence failures, and the same silence about where the image came from as the
+audio route — and one rule that route deliberately does not have.
+
+**It refuses unless that token's own attempt list says the game is over.** A film
+soundtrack cover has the title printed across it, so this route serves the answer in
+image form, and the rule in `CLAUDE.md` about the answer not reaching the client early
+applies to it in full. Audio is the puzzle; artwork is the answer. That is the whole
+difference between the two routes, and it is why `finishedSongIdForToken` exists
+beside `songIdForToken` instead of one function with a flag.
+
+A live game gets the same flat `404` as a token that was never ours. There is no
+distinct "not finished yet" code on purpose: a client that can tell those two answers
+apart can ask this route whether an arbitrary token is finished, and any per-token
+oracle is worth more to someone attacking the game than it is to the player.
+
+| Status | Code | When |
+|---|---|---|
+| 404 | `UPSTREAM_ARTWORK` | The token is not ours, **or** its game is not over, **or** the song has no clip. |
+| 502 | `UPSTREAM_ARTWORK` | The provider could not be reached, or sent something that is not an image. |
+
+On success: `image/jpeg` (whatever the provider sent, required to be `image/*` and
+capped at 2MB), `Cache-Control: private, max-age=86400, immutable`, no filename, no
+`Content-Disposition`, no redirect. No range support, because it is one small image.
+
+The image is found from the `providerTrackId` the catalog already stores — one iTunes
+`lookup`, then the `artworkUrl100` it returns re-pointed at the 600px rendition.
+Nothing about artwork is stored in `catalog.json` and this route never writes to it.
+
+Failure is not an error state in the interface. The reveal treats the cover as
+decoration that may not arrive and prints the title on a blank sleeve instead, which
+is also what three catalog songs with no clip at all would get.
 
 ## `POST /api/guess`
 
@@ -135,9 +170,13 @@ One shape everywhere, so the client has one code path.
 ```
 
 Codes in use: `INVALID_TOKEN`, `GAME_FINISHED`, `UNKNOWN_SONG`, `UPSTREAM_AUDIO`,
-`RATE_LIMITED`, `INTERNAL`. Messages are written for players, not developers,
-because some of them will be shown directly in the interface. `RATE_LIMITED` is
-declared but not yet raised — rate limiting is not in v1.
+`UPSTREAM_ARTWORK`, `RATE_LIMITED`, `INTERNAL`. Messages are written for players, not
+developers, because some of them will be shown directly in the interface.
+`RATE_LIMITED` is declared but not yet raised — rate limiting is not in v1.
+
+`UPSTREAM_ARTWORK` is its own code rather than a reuse of `UPSTREAM_AUDIO`: the two
+routes fail for unrelated reasons, and a log that calls a missing cover an audio
+failure sends whoever reads it to the wrong place.
 
 An error never carries a stack trace, an upstream status, or a provider hostname.
 When something upstream fails, the real cause goes to the server log and the

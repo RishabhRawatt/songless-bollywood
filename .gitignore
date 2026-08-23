@@ -9,5 +9,7 @@ build/
 coverage/
 # Cached preview clips fetched by the audio proxy — never commit audio
 apps/api/.audio-cache/
+# Cached cover art fetched by the artwork proxy — same reason
+apps/api/.artwork-cache/
 # Resolver output awaiting human review
 scripts/out/

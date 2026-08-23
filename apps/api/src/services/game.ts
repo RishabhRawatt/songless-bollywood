@@ -6,7 +6,7 @@
  * safe to hand over, and the answer is not, in any field, in any shape.
  */
 import { randomInt } from 'node:crypto';
-import { MAX_ATTEMPTS, STAGES_MS, computeVerdict } from '@bs/shared';
+import { STAGES_MS, computeVerdict, isGameFinished } from '@bs/shared';
 import type { Attempt, GameStateResponse, GuessResponse } from '@bs/shared';
 import { config } from '../config';
 import { GameError } from '../errors';
@@ -21,10 +21,7 @@ const daily = createDailyPicker(config.DAILY_SALT, playableCatalog);
 const NO_SONGS = 'No songs are ready to play yet.';
 
 function isFinished(payload: SessionPayload): boolean {
-  return (
-    payload.attempts.at(-1)?.verdict === 'CORRECT' ||
-    payload.attempts.length >= MAX_ATTEMPTS
-  );
+  return isGameFinished(payload.attempts);
 }
 
 /** The reveal: full metadata plus the outbound link, so the preview does its job. */
@@ -60,6 +57,20 @@ function issue(payload: SessionPayload): GameStateResponse {
 /** The songId a valid token points at, for the audio proxy. Null if it is not ours. */
 export function songIdForToken(token: string): string | null {
   return sessions.decode(token)?.songId ?? null;
+}
+
+/**
+ * The songId a valid token points at, but only once that game is over.
+ *
+ * Cover art for a film soundtrack usually has the film's name printed on it, so it
+ * is the answer in image form and falls under the rule in CLAUDE.md. This is the
+ * deliberate opposite of `songIdForToken`, which the audio route uses precisely
+ * because it must not care how far along a game is.
+ */
+export function finishedSongIdForToken(token: string): string | null {
+  const payload = sessions.decode(token);
+  if (payload === null || !isFinished(payload)) return null;
+  return payload.songId;
 }
 
 export function startDaily(existingToken?: string): GameStateResponse {

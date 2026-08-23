@@ -3,6 +3,7 @@
  *
  * Nothing in apps/ may redeclare these values. See docs/07-conventions.md.
  */
+import type { Attempt } from './types';
 
 /**
  * Audio unlocked at each attempt, in milliseconds, measured from 0:00 of the
@@ -60,8 +61,8 @@ export const VERDICT_GLYPH = {
  * Lives here rather than in apps/web for the reason every verdict string does: the
  * tokens have one home. It is also load-bearing for accessibility —
  * docs/06-design-direction.md forbids communicating a verdict by colour alone, and
- * CORRECT and SAME_FILM are deliberately the same marigold, so this text is the
- * only thing that tells them apart.
+ * marigold and vermilion are one hue apart for a red-green deficient player, so this
+ * text is what actually tells the rows apart.
  */
 export const VERDICT_LABEL = {
   CORRECT: 'Correct',
@@ -75,4 +76,22 @@ export const VERDICT_LABEL = {
 export function unlockedMsFor(attemptsUsed: number): number {
   const index = Math.min(Math.max(attemptsUsed, 0), MAX_ATTEMPTS - 1);
   return STAGES_MS[index] ?? STAGES_MS[0];
+}
+
+/** Whether this attempt list ends in the answer. */
+export function didWin(attempts: readonly Attempt[]): boolean {
+  return attempts.at(-1)?.verdict === 'CORRECT';
+}
+
+/**
+ * Whether the game is over: solved, or out of attempts.
+ *
+ * Lives here because three places need the same answer and they must not drift.
+ * The server decides whether to reveal the answer with it, the client decides
+ * whether to show the reveal, and the artwork route decides whether the cover
+ * image is still a spoiler. A fourth copy written as `attempts.length === 6`
+ * would be right today and wrong the moment a stage is added.
+ */
+export function isGameFinished(attempts: readonly Attempt[]): boolean {
+  return didWin(attempts) || attempts.length >= MAX_ATTEMPTS;
 }

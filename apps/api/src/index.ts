@@ -2,6 +2,7 @@ import cors from 'cors';
 import express from 'express';
 import { config } from './config';
 import { catalog, catalogHash, playableCatalog } from './services/catalog';
+import { artworkRouter } from './routes/artwork';
 import { audioRouter } from './routes/audio';
 import { gameRouter } from './routes/game';
 import { songsRouter } from './routes/songs';
@@ -28,6 +29,7 @@ app.get('/api/health', (_req, res) => {
 app.use('/api', songsRouter);
 app.use('/api', gameRouter);
 app.use('/api', audioRouter);
+app.use('/api', artworkRouter);
 
 app.use((_req, res) => {
   const body: ApiError = {

@@ -58,17 +58,19 @@ npm test
 
 `typecheck` covers four TypeScript projects — the shared package, the API, the
 web app, and `scripts/` — and reports no errors when it passes. `npm test` runs
-seven suites, 74 tests:
+nine suites, 95 tests:
 
 | Suite | Tests | What it protects |
 |---|---|---|
 | `packages/shared/normalize` | 10 | transliteration matching |
 | `packages/shared/matching` | 7 | verdict precedence — film outranks singer |
+| `packages/shared/game` | 10 | who won, and when a game is over |
 | `scripts/lib/score` | 19 | the candidate matcher |
 | `scripts/lib/audio` | 9 | the clip classifier |
 | `apps/api/services/session` | 8 | tokens, tampering, and answer secrecy |
 | `apps/api/services/daily` | 14 | the permutation and the IST boundary |
 | `apps/api/services/audio-cache` | 7 | what happens when a preview URL is dead |
+| `apps/api/services/artwork-cache` | 11 | the cover-art lookup, and every way it fails |
 
 Three of those are load-bearing in a way the count does not convey. The session
 suite asserts the `songId` does not appear anywhere in the token string, which is
@@ -77,6 +79,13 @@ a plain HMAC would fail while passing everything else. The daily suite pins the
 permutation for a given salt and cycle, so an innocent-looking change to the
 shuffle cannot silently reorder everyone's puzzles. The audio-cache suite asserts
 that no upstream status or hostname travels out with the error.
+
+`packages/shared/game` looks like the dullest suite in the list and is not: the
+artwork route decides whether to serve the answer by asking `isGameFinished`, so a
+wrong answer from those ten tests is a spoiler rather than a miscount. The
+artwork-cache suite is the audio-cache suite's discipline applied to images — every
+case ends in a failure, so running the tests never writes to the on-disk cache and
+never asks Apple for anything.
 
 Those 19 matcher cases are not hypotheticals. Each one is a real result that came
 back from iTunes during the Phase 0 run, including the four that fooled the first
@@ -277,17 +286,38 @@ The loop, in the order you will meet it:
 4. **Read the verdict.** Each row shows the word, not just a colour — `Same film`
    and `Correct` are intentionally the same marigold, so the word is what tells them
    apart.
-5. **Finish.** Win or run out, and the answer appears with its film, year, singers,
-   music director, and a link out to the provider. Not one second earlier.
+5. **Finish.** Win or run out, and a dialog opens: the album cover, a record turning
+   out from behind the sleeve, and the whole ~30-second preview playing instead of the
+   8 seconds the game allowed. A correct guess also throws confetti. The answer — film,
+   year, singers, music director, outbound link — appears here and on the page behind
+   it. Not one second earlier.
 
 Then check the parts that are easy to get wrong:
 
 - **Refresh mid-game.** Same song, same attempts. The token is in `localStorage`
   under `bs:daily`, and the server decides whether it is still today's.
 - **Refresh after finishing.** Still finished, still revealed. It does not hand you
-  a second game for the same day.
+  a second game for the same day. The dialog does *not* reopen: it fires when a game
+  finishes while the page is open, not whenever a finished game is on screen — someone
+  coming back at 6pm to check what today's song was should not have music started at
+  them. `Show the record` on the reveal is how they ask for it.
 - **`Play a practice round`** on the reveal gives a random song and no day index,
   which is how you test anything without spending tomorrow's puzzle.
+
+The dialog has a few states worth seeing at least once:
+
+- **Close it.** Esc, the `Close` button, and a click on the dim area outside the card
+  all close it, and all three stop the audio. If a song keeps playing after it closes,
+  that is a real bug — the dialog owns nothing, the player hook does, and closing is
+  the only thing that stops it.
+- **Lose one on purpose.** `Play a practice round`, then Skip six times. Same dialog,
+  heading `Out of attempts.`, no confetti, full clip still plays.
+- **No cover art.** The sleeve prints the title and film on blank card stock instead
+  of showing a broken image. Provoke it with the fault-injection recipe at the end of
+  this file: with `fetch` dead and `apps/api/.artwork-cache/` moved aside, the dialog
+  still opens, still plays, and still looks finished rather than broken.
+- **Reduce motion.** With the OS setting on, no confetti renders at all and the record
+  does not turn. It is still there, still a record; everything else is identical.
 
 And the anti-cheat rules, which are worth confirming by hand at least once because
 they are the ones no test notices being broken:
@@ -301,7 +331,24 @@ curl -s localhost:8787/api/game/daily | python -m json.tool
 no response body contains the answer's title, film, or `songId`; the
 `/api/audio/...` request shows no filename, no `itunes.apple.com` redirect, and no
 header naming the track. Base64url-decode the token itself and you get ciphertext —
-if you can read a `songId` in there, that is the whole game given away.
+if you can read a `songId` in there, that is the whole game given away. There is also
+no `/api/artwork/...` request at all before the game ends, because a soundtrack cover
+has the film's name printed on it.
+
+That last one is the only route allowed to serve the answer, so it gets its own check:
+
+```bash
+TOKEN=$(node -e "fetch('http://localhost:8787/api/game/daily').then(r=>r.json()).then(g=>process.stdout.write(g.sessionToken))")
+curl -s -o /dev/null -w 'artwork %{http_code}\n' "localhost:8787/api/artwork/$TOKEN"
+curl -s -o /dev/null -w 'audio   %{http_code}\n' "localhost:8787/api/audio/$TOKEN"
+```
+
+`artwork 404` and `audio 200` is the pass, and that pair is the whole design: the
+audio route does not care how far along a game is, and the artwork route cares about
+nothing else. Finish a game, take the token out of `localStorage` (`bs:daily`), and
+the same artwork URL answers `200 image/jpeg`. A 200 on the first line means the
+reveal is being served to a game still in progress, which is the answer given away in
+picture form.
 
 ## When it goes wrong
 
@@ -350,6 +397,22 @@ audio request 502s while game start, scoring, and the catalog all keep working,
 because none of those touch the network. `scripts/out/` is gitignored, so nothing
 you did there can be committed by accident.
 
+There are two cache directories and they are deliberately separate, so "clear the
+cache" is never an ambiguous instruction: `apps/api/.audio-cache/` holds the preview
+clips (`.bin` plus a `.json` sidecar) and `apps/api/.artwork-cache/` holds cover art
+(`.img` plus a `.json` sidecar). Both are gitignored, both refill on demand, and
+deleting either is safe. Move both aside for the recipe above if you want to see the
+reveal's no-cover-art state at the same time as a dead clip.
+
+**The reveal shows the title on blank card stock instead of the cover.** The artwork
+lookup failed and the interface is doing what it was built to do — a missing cover is
+decoration that did not arrive, not something the player can act on, so they get a
+printed inlay card and no error. The reason is in the server log, as always. In order
+of likelihood: the network or the lookup is blocked, the cover really is not there for
+that track id, or the clip came from Deezer rather than iTunes (there is no equivalent
+lookup; nothing in today's catalog does this). If the dialog itself does not open, that
+is a different bug — the cover is not on the path that opens it.
+
 **A clip that should be dead still plays.** The audio response is
 `Cache-Control: private, max-age=86400, immutable` and the URL is pinned to one
 token per game, so the browser will happily serve a clip it already has without
@@ -366,7 +429,7 @@ the tables are hand-aligned.
 |---|---|
 | `npm run dev` | API on :8787, web on :5173 |
 | `npm run typecheck` | all four TypeScript projects |
-| `npm test` | seven suites, 74 tests |
+| `npm test` | nine suites, 95 tests |
 | `npm run format` | Prettier over code, not docs |
 | `npm run verify:audio` | Phase 0 diagnostic; writes a report, changes nothing |
 | `npm run resolve:catalog` | find clips, write the review sheet |

@@ -50,6 +50,17 @@ moved up from Phase 2 on purpose — a placeholder `dayIndex % length` would hav
 broken the rule below about the answer not being client-computable. Phase 3 replaces
 all of the markup and CSS, so do not invest in it.
 
+The reveal (2026-08-23) is the one thing built outside the phase plan, on request.
+Finishing a game now opens a dialog with the album cover, a record spinning out of the
+sleeve, the whole ~30s preview instead of the 8s the game allowed, and confetti on a
+win — a loss opens the same dialog with no confetti, because the song is worth hearing
+either way. It added `GET /api/artwork/:sessionToken` and a second disk cache
+(`apps/api/.artwork-cache/`); `catalog.json` was not touched. The record contradicts
+the cassette-reel signature in `docs/06-design-direction.md`, which records the
+conflict and leaves the choice to Phase 3. The styling is provisional like the rest of
+Phase 1; the artwork route, `playFull()`, and the finish predicates in
+`packages/shared` are not.
+
 Three things carried into Phase 2, all recorded in `docs/08-roadmap.md`:
 
 - `isPlayable` only checks that an `audio` block exists. Nothing in the catalog
@@ -89,6 +100,17 @@ The audio route checks that a token is ours and does **not** check its day index
 That is deliberate: a game running across IST midnight has to keep its audio, and
 the token already names the one song that request may have. Adding a day check there
 looks like tightening security and is actually a bug.
+
+The artwork route checks the opposite thing, and that asymmetry is the design. A film
+soundtrack cover has the title printed across it, so cover art *is* the answer, while
+audio is the puzzle. `GET /api/artwork/:sessionToken` therefore refuses unless the
+token's own attempt list says the game is over, and answers a live game with a flat
+404 — identical to the answer for a token that was never ours, because a distinct "not
+finished yet" code would let anyone ask this route whether an arbitrary token is done.
+Do not fold the two routes into one shared helper, and do not remove the gate as a
+redundant check: nothing else stands between a live game and its answer in picture
+form. The runbook's §10 curl pair (`artwork 404`, `audio 200`) is how you confirm it
+still holds.
 
 The daily answer must not be computable from anything the client has. It comes
 from a permutation seeded with the secret `DAILY_SALT`, because the full catalog
