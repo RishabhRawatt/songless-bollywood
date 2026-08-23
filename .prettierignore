@@ -1,0 +1,6 @@
+# Generated review sheets and catalog backups.
+scripts/out/
+
+# Prose is hand-wrapped and tables are hand-aligned. Prettier repads every table
+# cell, which produces large diffs in documentation nobody asked it to touch.
+*.md

@@ -4,17 +4,26 @@
   "version": "0.1.0",
   "description": "A daily audio-guessing game for Hindi film music.",
   "type": "module",
-  "engines": { "node": ">=20" },
-  "workspaces": ["packages/*", "apps/*"],
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "dev": "concurrently -n api,web -c blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "npm run dev --workspace=@bs/api",
     "dev:web": "npm run dev --workspace=@bs/web",
     "build": "npm run build --workspace=@bs/web",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present && npm run typecheck:scripts",
+    "typecheck:scripts": "tsc -p scripts",
     "test": "vitest run",
     "format": "prettier --write .",
-    "verify:audio": "tsx scripts/verify-audio-sources.ts"
+    "verify:audio": "tsx scripts/verify-audio-sources.ts",
+    "resolve:catalog": "tsx scripts/resolve-catalog.ts",
+    "promote:catalog": "tsx scripts/promote-catalog.ts",
+    "measure:catalog": "tsx scripts/measure-catalog.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

@@ -8,28 +8,44 @@ one is for Hindi film music, where the interesting problems are different: no
 clean free audio API, no canonical Latin spelling for any title, and songs that
 people identify by film rather than by artist.
 
-**Status: planning and scaffold.** There is no playable game yet. The plan is
-written, the repo is wired, and the first real task is verifying that the audio
-source holds up.
+**Status: playable.** Six attempts, the real IST daily, and practice mode all work;
+the interface is deliberately plain until the design phase. The audio source has
+been verified — iTunes covers Hindi film music, Deezer does not — and 15 of the 18
+catalog songs have a clip a human approved and ffmpeg measured.
 
 ## Getting started
 
 ```bash
 npm install
+winget install ffmpeg    # or your platform's equivalent; the resolver needs it
 
 cp .env.example .env
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 # paste into SESSION_SECRET, run again, paste a different value into DAILY_SALT
 
-npm run verify:audio    # Phase 0 gate. Do this before writing any feature code.
-npm run dev             # api on :8787, web on :5173
+npm run dev              # api on :8787, web on :5173
 ```
 
-`npm run verify:audio` queries iTunes and Deezer for twenty well-known Hindi film
-songs and reports how many yield a usable preview clip. If fewer than three
-quarters come back clean, stop and reconsider the audio source before building
-anything on top of it — see `docs/04-audio-sources.md`. Install ffmpeg first if
-you want the opening-silence check, which is worth having.
+Open http://localhost:5173 and you can play immediately — the committed catalog
+ships with 15 approved clips, and the API prints its playable count at boot.
+
+To add more songs, `npm run resolve:catalog` searches iTunes for every song
+that has no clip yet, scores the results, and writes a listening sheet to
+`scripts/out/resolve-review.md`. Listen to each clip, set its `status` to
+`approve` in `scripts/out/resolve-decisions.json`, and run
+`npm run promote:catalog` to write them into the catalog. Nothing reaches a player
+unheard, and `npm run promote:catalog -- --dry-run` shows you what would change.
+
+Finally `npm run measure:catalog`, which asks a different question of the clips
+you just promoted: is the URL still alive, how long is the preview really, and does
+sound start at 0:00. Those are measurements rather than judgements, so it corrects
+them without anyone listening again. It needs ffmpeg and says so if it is missing.
+
+`npm run verify:audio` is the Phase 0 diagnostic and has already been run; re-run
+it if the providers seem to have drifted. It touches nothing but its own report.
+
+`docs/09-runbook.md` walks through all of the above step by step, with the output
+you should expect at each one and what to do when a clip turns out to be wrong.
 
 ## Layout
 
@@ -37,7 +53,8 @@ you want the opening-silence check, which is worth having.
 apps/web/          React + Vite frontend
 apps/api/          Express service: sessions, audio proxy, guess scoring
 packages/shared/   Types, game constants, transliteration matching
-scripts/           Audio verification and catalog resolution
+scripts/           Audio verification and catalog curation
+scripts/lib/       Provider search, candidate scoring, catalog read/write
 docs/              Plan, design, architecture, conventions, roadmap
 ```
 

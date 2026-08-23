@@ -16,13 +16,51 @@ anything substantial.
 | Visual identity | `docs/06-design-direction.md` |
 | Coding standards | `docs/07-conventions.md` |
 | What to build next | `docs/08-roadmap.md` |
+| How to run it and check it works | `docs/09-runbook.md` |
 
 ## Current state
 
-Docs and scaffold only. No game loop yet. The next task is **Phase 0** in
-`docs/08-roadmap.md`: run `npm run verify:audio` and confirm the free preview
-sources actually cover Hindi film music. Everything downstream depends on the
-answer, and the claims in `docs/04-audio-sources.md` are unverified until it runs.
+**The game is playable end to end.** Phases 0, 0.5 and 1 are cleared; Phase 2 in
+`docs/08-roadmap.md` is next. `docs/09-runbook.md` §10 is how to play it and what to
+check.
+
+Phase 0 (2026-08-22) established that iTunes covers Hindi film music well and Deezer
+does not cover it at all, and exposed the two Bollywood-specific hazards written up
+in `docs/04-audio-sources.md`: recreations of old songs under new films, and
+different films sharing a song title.
+
+Phase 0.5 (2026-08-23) is the curation pipeline. `/api/health` reports
+`15/18 playable`, every one of those clips heard by a human and then measured with
+ffmpeg for real length and opening volume. Three songs have no audio and are not
+eligible to be an answer:
+
+| Song | Why |
+|---|---|
+| `tujhe-dekha-to-dilwale-dulhania-le-jayenge` | only candidate was a `[Dialogues Version]` album; needs a listen |
+| `chaiyya-chaiyya-dil-se` | preview opened at -82.5 dB, so the 0.1s stage was silence |
+| `pehla-nasha-jo-jeeta-wohi-sikandar` | preview opened at -71.6 dB, same problem |
+
+The last two were dropped by `measure:catalog -- --drop-unusable`. The songs are
+still in the catalog, so re-resolving them later is the fix; they are not gone.
+
+Phase 1 (2026-08-23) is the loop: encrypted session tokens, the real IST daily, the
+audio proxy with its disk cache, verdict scoring, and a deliberately plain client
+that decodes one clip and plays exact millisecond windows against it. The daily was
+moved up from Phase 2 on purpose — a placeholder `dayIndex % length` would have
+broken the rule below about the answer not being client-computable. Phase 3 replaces
+all of the markup and CSS, so do not invest in it.
+
+Three things carried into Phase 2, all recorded in `docs/08-roadmap.md`:
+
+- `isPlayable` only checks that an `audio` block exists. Nothing in the catalog
+  records that a clip's opening was *measured*, so a silent-opening clip is kept out
+  of rotation only by a human having run `measure:catalog -- --drop-unusable`. If
+  that guarantee needs to be structural, it is a change to the catalog schema, not
+  something to paper over in a route.
+- `SongMeta` carries no `popularity`, so autocomplete cannot break ties on it the
+  way `docs/02-game-design.md` specifies.
+- The daily permutation is pinned to a catalog snapshot only by its length, so adding
+  a song reshuffles the current cycle.
 
 ## Stack
 
@@ -47,12 +85,29 @@ genuinely confusing bug.
 The day boundary is IST, not UTC, because the audience is Indian. Do not "fix"
 this.
 
+The audio route checks that a token is ours and does **not** check its day index.
+That is deliberate: a game running across IST midnight has to keep its audio, and
+the token already names the one song that request may have. Adding a day check there
+looks like tightening security and is actually a bug.
+
 The daily answer must not be computable from anything the client has. It comes
 from a permutation seeded with the secret `DAILY_SALT`, because the full catalog
 is public.
 
 Never edit `apps/api/src/data/catalog.json` casually — commit catalog changes
-separately from code so a bad entry can be reverted on its own.
+separately from code so a bad entry can be reverted on its own. Exactly two
+scripts may write it: `promote:catalog` adds an `audio` block a human approved,
+and `measure:catalog` corrects `durationMs` or removes a block that turned out
+unplayable. Neither ever invents a URL, and no `audio` block arrives by hand.
+
+No clip reaches a player unheard. `resolve:catalog` proposes, a human approves,
+`promote:catalog` writes. A remix or a 2018 recreation of a 1988 song in the
+catalog is worse than a missing song, because the snippet will not match what the
+player remembers. `measure:catalog` is the one exception to needing a human, and
+only because it decides nothing about *which* recording a song points at — it
+answers whether the clip already chosen is long enough and audible from the first
+sample. It never touches `verifiedAt`, since that field records that a person
+listened.
 
 Full standards, including naming, validation, and testing expectations, are in
 `docs/07-conventions.md`. They are binding.
@@ -60,9 +115,12 @@ Full standards, including naming, validation, and testing expectations, are in
 ## Commands
 
 ```
-npm install            # once
-npm run verify:audio   # Phase 0 gate — do this first
-npm run dev            # api on :8787, web on :5173
+npm install                # once
+npm run dev                # api on :8787, web on :5173
+npm run verify:audio       # Phase 0 gate — already cleared, re-run if sources drift
+npm run resolve:catalog    # find clips, write scripts/out/resolve-review.md
+npm run promote:catalog    # apply approved clips (use -- --dry-run first)
+npm run measure:catalog    # check the clips already in the catalog; needs ffmpeg
 npm run typecheck
 npm test
 ```

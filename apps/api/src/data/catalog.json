@@ -10,7 +10,15 @@
       "singers": ["Arijit Singh"],
       "musicDirector": "Mithoon",
       "aliases": ["tum hi ho aashiqui"],
-      "popularity": 1
+      "popularity": 1,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/38/de/b9/38deb942-d44a-f2bb-205c-ddf05be84693/mzaf_9747647124859107103.plus.aac.p.m4a",
+        "providerTrackId": "1073359419",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/tum-hi-ho/1073359412?i=1073359419&uo=4"
+      }
     },
     {
       "songId": "kal-ho-naa-ho-kal-ho-naa-ho",
@@ -20,7 +28,15 @@
       "singers": ["Sonu Nigam"],
       "musicDirector": "Shankar-Ehsaan-Loy",
       "aliases": ["kal ho na ho"],
-      "popularity": 2
+      "popularity": 2,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/dc/3d/f2dc3d30-c133-b7db-b78f-235c1439f1f2/mzaf_956586774622856416.plus.aac.p.m4a",
+        "providerTrackId": "300388792",
+        "durationMs": 30005,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/kal-ho-naa-ho/300388644?i=300388792&uo=4"
+      }
     },
     {
       "songId": "chaiyya-chaiyya-dil-se",
@@ -50,7 +66,15 @@
       "singers": ["Alisha Chinai", "Shankar Mahadevan", "Javed Ali"],
       "musicDirector": "Shankar-Ehsaan-Loy",
       "aliases": ["kajrare"],
-      "popularity": 5
+      "popularity": 5,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3c/c2/9e/3cc29e80-2af8-35ab-30c3-b844adfacc68/mzaf_9964683151091775669.plus.aac.p.m4a",
+        "providerTrackId": "673539855",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/kajra-re/673539799?i=673539855&uo=4"
+      }
     },
     {
       "songId": "pehla-nasha-jo-jeeta-wohi-sikandar",
@@ -70,7 +94,15 @@
       "singers": ["Mohammed Rafi"],
       "musicDirector": "R D Burman",
       "aliases": ["gulabi ankhen"],
-      "popularity": 7
+      "popularity": 7,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fb/cd/b3/fbcdb3f6-31b7-ec6c-ce91-924ceaf2b291/mzaf_813256481655197922.plus.aac.p.m4a",
+        "providerTrackId": "1442895235",
+        "durationMs": 30011,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/gulabi-ankhen-from-the-train/1442895153?i=1442895235&uo=4"
+      }
     },
     {
       "songId": "zindagi-ek-safar-hai-suhana-andaz",
@@ -80,7 +112,15 @@
       "singers": ["Kishore Kumar"],
       "musicDirector": "Shankar-Jaikishan",
       "aliases": ["zindagi ek safar"],
-      "popularity": 8
+      "popularity": 8,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/01/fc/69/01fc698d-ec0e-a6a0-51ea-3ae9995ec28e/mzaf_11250055284144775952.plus.aac.p.m4a",
+        "providerTrackId": "1504530227",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/zindagi-ek-safar-hai-suhana-from-andaz/1504528589?i=1504530227&uo=4"
+      }
     },
     {
       "songId": "channa-mereya-ae-dil-hai-mushkil",
@@ -90,7 +130,15 @@
       "singers": ["Arijit Singh"],
       "musicDirector": "Pritam",
       "aliases": ["chana meriya"],
-      "popularity": 9
+      "popularity": 9,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d5/f9/98/d5f998a7-0090-ee2d-03f8-557ad6c5bf65/mzaf_14251357991592637728.plus.aac.p.m4a",
+        "providerTrackId": "1169015785",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/channa-mereya/1169015635?i=1169015785&uo=4"
+      }
     },
     {
       "songId": "ae-dil-hai-mushkil-ae-dil-hai-mushkil",
@@ -100,7 +148,15 @@
       "singers": ["Arijit Singh"],
       "musicDirector": "Pritam",
       "aliases": ["adhm"],
-      "popularity": 10
+      "popularity": 10,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/63/0b/1c630b10-aa0e-a973-fc65-459b32cc672c/mzaf_4754094813584492034.plus.aac.p.m4a",
+        "providerTrackId": "1174924381",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/ae-dil-hai-mushkil-title-track/1174924228?i=1174924381&uo=4"
+      }
     },
     {
       "songId": "kun-faya-kun-rockstar",
@@ -110,7 +166,15 @@
       "singers": ["A R Rahman", "Javed Ali", "Mohit Chauhan"],
       "musicDirector": "A R Rahman",
       "aliases": ["kun faaya kun"],
-      "popularity": 11
+      "popularity": 11,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/2e/99/e2/2e99e2ff-1d1b-615c-9d87-1cd3b122ad7f/mzaf_4773314624008046164.plus.aac.p.m4a",
+        "providerTrackId": "1123241921",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/kun-faya-kun/1123241840?i=1123241921&uo=4"
+      }
     },
     {
       "songId": "ilahi-yeh-jawaani-hai-deewani",
@@ -120,7 +184,15 @@
       "singers": ["Arijit Singh"],
       "musicDirector": "Pritam",
       "aliases": ["ilaahi", "yjhd"],
-      "popularity": 12
+      "popularity": 12,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/27/64/75276455-6751-e9d7-1187-b863a2ffefbc/mzaf_4313837125483855343.plus.aac.p.m4a",
+        "providerTrackId": "1070912815",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/ilahi/1070912669?i=1070912815&uo=4"
+      }
     },
     {
       "songId": "badtameez-dil-yeh-jawaani-hai-deewani",
@@ -130,7 +202,15 @@
       "singers": ["Benny Dayal", "Shefali Alvares"],
       "musicDirector": "Pritam",
       "aliases": ["badtameez dil maane na"],
-      "popularity": 13
+      "popularity": 13,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/e2/af/88e2af36-3b58-3f34-32c3-d94d3086c8d5/mzaf_15476348080733865142.plus.aac.p.m4a",
+        "providerTrackId": "1070912803",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/badtameez-dil/1070912669?i=1070912803&uo=4"
+      }
     },
     {
       "songId": "kabira-yeh-jawaani-hai-deewani",
@@ -140,7 +220,15 @@
       "singers": ["Tochi Raina", "Rekha Bhardwaj"],
       "musicDirector": "Pritam",
       "aliases": ["kabira encore"],
-      "popularity": 14
+      "popularity": 14,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/06/19/e2061998-6444-5c5b-5bfc-a149c55e2e2e/mzaf_10494977375651598168.plus.aac.p.m4a",
+        "providerTrackId": "1070912818",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/kabira/1070912669?i=1070912818&uo=4"
+      }
     },
     {
       "songId": "deewani-mastani-bajirao-mastani",
@@ -150,7 +238,15 @@
       "singers": ["Shreya Ghoshal"],
       "musicDirector": "Sanjay Leela Bhansali",
       "aliases": ["diwani mastani"],
-      "popularity": 15
+      "popularity": 15,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ef/e6/b9/efe6b9d4-3318-19ff-01fa-5c51f2ffe9b9/mzaf_3533703985365202572.plus.aac.p.m4a",
+        "providerTrackId": "1842065694",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/deewani-mastani/1842065692?i=1842065694&uo=4"
+      }
     },
     {
       "songId": "malhari-bajirao-mastani",
@@ -160,7 +256,15 @@
       "singers": ["Vishal Dadlani"],
       "musicDirector": "Sanjay Leela Bhansali",
       "aliases": [],
-      "popularity": 16
+      "popularity": 16,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/52/0e/24520ebe-5089-37d7-1ce1-50844f94c285/mzaf_11818051259573298756.plus.aac.p.m4a",
+        "providerTrackId": "1842065696",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/malhari/1842065692?i=1842065696&uo=4"
+      }
     },
     {
       "songId": "jashn-e-bahaaraa-jodhaa-akbar",
@@ -170,7 +274,15 @@
       "singers": ["Javed Ali"],
       "musicDirector": "A R Rahman",
       "aliases": ["jashn e bahara"],
-      "popularity": 17
+      "popularity": 17,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/e9/75/00e975c7-13dd-9a94-d524-7d6332571359/mzaf_1322653884825135522.plus.aac.p.m4a",
+        "providerTrackId": "1537961312",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/jashn-e-bahaaraa/1537961309?i=1537961312&uo=4"
+      }
     },
     {
       "songId": "bekhayali-kabir-singh",
@@ -180,7 +292,15 @@
       "singers": ["Sachet Tandon"],
       "musicDirector": "Sachet-Parampara",
       "aliases": ["bekhayali mein bhi"],
-      "popularity": 18
+      "popularity": 18,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/93/fb/67/93fb67c1-7de6-f062-21e0-ed4babc196a3/mzaf_8590895579211855037.plus.aac.p.m4a",
+        "providerTrackId": "1468448738",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/bekhayali/1468448737?i=1468448738&uo=4"
+      }
     }
   ]
 }

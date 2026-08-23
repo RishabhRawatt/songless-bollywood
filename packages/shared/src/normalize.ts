@@ -53,7 +53,12 @@ export function searchKeysFor(song: {
   film: string;
   aliases?: string[];
 }): string[] {
-  const raw = [song.title, song.film, `${song.title} ${song.film}`, ...(song.aliases ?? [])];
+  const raw = [
+    song.title,
+    song.film,
+    `${song.title} ${song.film}`,
+    ...(song.aliases ?? []),
+  ];
   return [...new Set(raw.map(normalize).filter((k) => k.length > 0))];
 }
 

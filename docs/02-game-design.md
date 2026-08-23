@@ -1,6 +1,6 @@
 # 02 · Game design
 
-> Status: draft v1 · Last updated 2026-08-21
+> Status: draft v1 · Last updated 2026-08-23
 
 ## The loop
 
@@ -77,6 +77,11 @@ Ranking for autocomplete prefers a normalised prefix match on the title, then a
 prefix match on the film, then a substring match, then Levenshtein distance of 2
 or less. Ties break on catalog popularity rank.
 
+As of Phase 1 only the prefix and substring tiers exist, and ties break
+alphabetically: `/api/songs` strips `popularity`, so the client has nothing to rank
+on. Phase 2 owns the rest — see `08-roadmap.md` for the cheapest way to get the
+popularity rank across the wire without adding a field.
+
 ## Daily puzzle
 
 The day boundary is midnight India Standard Time, not UTC. An Indian audience
@@ -95,13 +100,20 @@ within a cycle, a fresh order every cycle, and nothing a client can predict.
 `DAILY_SALT` is an environment variable and never leaves the server.
 
 Adding songs mid-cycle changes the permutation, which would change today's
-answer. The catalog snapshot used for the current cycle is therefore pinned by
-content hash, and new songs join at the next cycle boundary.
+answer. The catalog snapshot used for the current cycle should therefore be pinned
+by content hash, with new songs joining at the next cycle boundary.
+
+That pin is not implemented in v1 and cannot be: with no database there is nowhere
+to record which snapshot a cycle used. The permutation is currently tied to the
+catalog only by its length, so adding a playable song reshuffles the cycle in
+progress. Curate between cycles, or accept the reshuffle. Pinning arrives with
+Postgres in Phase 4, where `daily_puzzles` records `(day_index, song_id,
+catalog_hash)` and the answer stops being recomputed at all.
 
 ## Practice mode
 
 Random song from the catalog, unlimited plays, no effect on daily stats. The
-server issues a signed opaque session token per practice game so the same
+server issues an encrypted opaque session token per practice game so the same
 anti-cheat path is used for both modes rather than a second code path.
 
 ## Screen states

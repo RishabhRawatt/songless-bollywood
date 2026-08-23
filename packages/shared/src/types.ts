@@ -39,6 +39,12 @@ export type SongMeta = z.infer<typeof songMetaSchema>;
 export const audioRefSchema = z.object({
   source: audioSourceSchema,
   url: z.string().url(),
+  /**
+   * The provider's own track id. Preview URLs are ephemeral CDN links that rot,
+   * so this is what lets the resolver re-fetch the exact same recording later
+   * instead of searching again and risking a different one.
+   */
+  providerTrackId: z.string().min(1),
   durationMs: z.number().int().positive(),
   /** ISO date a human last confirmed this clip plays and starts on time. */
   verifiedAt: z.string().min(1),
@@ -55,8 +61,11 @@ export const catalogSongSchema = songMetaSchema.extend({
 });
 export type CatalogSong = z.infer<typeof catalogSongSchema>;
 
+/** A catalog entry that is eligible to be an answer, with `audio` guaranteed. */
+export type PlayableSong = CatalogSong & { audio: AudioRef };
+
 /** A song is only eligible to be an answer once it has verified audio. */
-export function isPlayable(song: CatalogSong): song is CatalogSong & { audio: AudioRef } {
+export function isPlayable(song: CatalogSong): song is PlayableSong {
   return song.audio !== undefined;
 }
 

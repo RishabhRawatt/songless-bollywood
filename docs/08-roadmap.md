@@ -1,36 +1,95 @@
 # 08 · Roadmap
 
-> Status: draft v1 · Last updated 2026-08-21
+> Status: Phase 0, 0.5 and 1 cleared, Phase 2 next · Last updated 2026-08-23
 
 Phases are ordered by risk, not by how satisfying they are to build. The audio
 question is first because a negative answer there changes everything after it.
 
-## Phase 0 · Prove the audio exists
+## Phase 0 · Prove the audio exists — done 2026-08-22
 
-Run `npm run verify:audio` against thirty well-known Hindi film songs across the
-1990s, 2000s, and 2010s. Record, per song, whether a preview came back from
-either provider, its duration, its content type, and whether the opening 100ms is
-silent.
+`npm run verify:audio` was run against twenty well-known Hindi film songs
+spanning 1970 to 2019. Nineteen returned a fetchable preview from iTunes; Deezer
+returned none. After the matcher was rebuilt around what the run exposed —
+recreations, same-title songs from other films, remixes and variant labels — the
+result is fourteen confident matches, one for review, four correctly rejected and
+one genuine miss.
 
-The gate: if fewer than roughly three quarters of songs yield a usable preview,
-stop and revisit the source decision before building anything.
+That clears the 75% gate. The findings and the two Bollywood-specific hazards are
+written up in `04-audio-sources.md`.
 
-## Phase 1 · Playable end to end, ugly
+Carried forward: ffmpeg must be installed before clips are approved, or the
+opening-silence check does not run.
 
-An unstyled but complete loop. Server serves a hardcoded catalog of about twenty
-songs, issues session tokens, proxies audio, and scores guesses. Client decodes
-the clip, plays exact snippet windows, searches the catalog, submits guesses, and
-shows verdicts.
+## Phase 0.5 · Curation pipeline — done 2026-08-23
 
-The gate: you can play a full six-attempt game on a phone and the 0.1s stage is
-actually audible.
+Three commands. `npm run resolve:catalog` searches and scores, a human listens,
+`npm run promote:catalog` writes approved clips into the catalog, and
+`npm run measure:catalog` checks that the promoted clips are technically fit to
+play. Neither of the first two can put audio in front of a player without someone
+having heard it first.
+
+The gate was `/api/health` reporting a non-zero `playable` count with every
+remaining clip measured and usable, and it is passed: **15 of 18**, all fifteen
+measured with ffmpeg.
+
+Getting there took the measure step twice over. The first 17 clips were promoted
+on a machine without ffmpeg, so each stored the assumed 30000ms length and none
+had been checked for a silent opening. Running `measure:catalog` corrected nine
+lengths and caught two clips that open on near-silence — `chaiyya-chaiyya-dil-se`
+at -82.5 dB and `pehla-nasha-jo-jeeta-wohi-sikandar` at -71.6 dB. Both would have
+made the 0.1s stage unwinnable, which a player reads as the game being broken
+rather than hard. `--drop-unusable` took their `audio` blocks out.
+
+Three songs therefore have no audio: those two, plus
+`tujhe-dekha-to-dilwale-dulhania-le-jayenge`, whose only candidate sits on a
+`Dilwale Dulhania Le Jayenge … [Dialogues Version]` album that interleaves film
+dialogue. All three remain in the catalog as songs and can be re-resolved.
+
+Carried into Phase 1: `isPlayable` tests only for the presence of an `audio`
+block. The measurement verdict is not recorded anywhere, so nothing structurally
+prevents a silent-opening clip from being served — only the discipline of running
+the measure step. Worth fixing in the schema if it ever bites.
+
+## Phase 1 · Playable end to end, ugly — done 2026-08-23
+
+An unstyled but complete loop. The server issues encrypted session tokens, proxies
+audio through our own origin, and scores guesses. The client downloads and decodes
+one clip and plays exact millisecond windows against it.
+
+The gate was a full six-attempt game on a phone with an audible 0.1s stage, and it
+is passed. Measured rather than guessed at: the first 100ms of the daily clip peaks
+at -4.5 dBFS and averages -15 dBFS RMS, and at 375×812 the page has no horizontal
+overflow with every control at least 46px tall.
+
+**The daily was moved up from Phase 2 and built here.** A placeholder
+`dayIndex % length` would have broken the rule in `CLAUDE.md` that the answer must
+not be computable from what the client has, and the honest version — an IST day
+index plus a permutation seeded from `HMAC-SHA256(DAILY_SALT, "cycle:N")` — is
+about sixty lines. Left in Phase 2: real autocomplete ranking.
+
+Carried into Phase 2:
+
+- `SongMeta` carries no `popularity`, so the client cannot break autocomplete ties
+  on it the way `02-game-design.md` specifies. Cheapest fix is to sort the
+  `/api/songs` response by popularity, so array index *is* the rank and no field is
+  added to the wire shape.
+- The daily permutation is pinned to a catalog snapshot only by `n`. With no
+  database there is nowhere to record which snapshot a cycle used, so adding a song
+  reshuffles the current cycle. Curate between cycles, or accept it.
+- No rate limiting. `RATE_LIMITED` is declared and unused.
 
 ## Phase 2 · Real catalog and real matching
 
-Build the resolver and curation workflow. Get to 150 or more verified songs.
-Implement normalisation, aliases, and autocomplete ranking, and test them against
-a list of deliberately misspelled queries. Add the daily permutation with the
-secret salt, the IST rollover, and the missing-clip fallback.
+Run the Phase 0.5 pipeline in bulk to reach 150 or more verified songs. Implement
+normalisation, aliases, and autocomplete ranking, and test them against a list of
+deliberately misspelled queries.
+
+The missing-clip fallback this phase used to own is gone rather than done, and the
+reasoning is worth keeping. At selection time there is nothing to fall back from:
+the picker is handed the playable catalog, so a song with no `audio` block is never
+a candidate. At fetch time a fallback would be actively wrong — two players on the
+same day would get different answers depending on what the CDN was doing when they
+arrived. The failure is surfaced instead. See `03-architecture.md`.
 
 The gate: typing rough phonetic spellings of twenty songs finds all twenty.
 

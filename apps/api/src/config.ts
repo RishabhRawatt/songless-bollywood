@@ -1,5 +1,12 @@
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { config as loadEnv } from 'dotenv';
 import { z } from 'zod';
-import 'dotenv/config';
+
+// The .env lives at the monorepo root, but npm runs this workspace's scripts
+// with cwd set to apps/api. Resolve from this file instead of cwd so the API
+// finds it however it was launched. Real environment variables always win.
+loadEnv({ path: resolve(dirname(fileURLToPath(import.meta.url)), '../../../.env') });
 
 /**
  * Environment validated once at boot. The process refuses to start when a
@@ -27,7 +34,7 @@ if (!parsed.success) {
       '',
       'Fix it with:',
       '  cp .env.example .env',
-      '  node -e "console.log(require(\'crypto\').randomBytes(32).toString(\'hex\'))"',
+      "  node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\"",
       'and paste the output into SESSION_SECRET and DAILY_SALT (use two different values).',
     ].join('\n'),
   );

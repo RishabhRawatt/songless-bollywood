@@ -12,13 +12,22 @@ bollywood-songless/
 ├─ apps/web/          React + Vite + TypeScript SPA
 ├─ apps/api/          Node + Express + TypeScript service
 ├─ packages/shared/   Types and game constants imported by both
-├─ scripts/           One-off operational scripts (audio verify, catalog resolve)
+├─ scripts/           Operational scripts: audio verify, catalog resolve/promote/measure
+│  └─ lib/            Provider search, candidate scoring, catalog read/write
 └─ docs/              This documentation
 ```
 
 Nothing in `apps/web` may import from `apps/api` or the reverse. Anything both
 need goes in `packages/shared`. This is the one structural rule that, if broken,
 quietly makes the monorepo pointless.
+
+`scripts/` may import from `packages/shared` by relative path — it is not a
+workspace, and the relative path means a diagnostic still runs when workspace
+linking is the thing that broke. Nothing in `apps/` may import from `scripts/`:
+curation is offline work and must never end up on a request path.
+
+There is exactly one candidate matcher, `scripts/lib/score.ts`. A second copy of
+"is this the right recording?" logic will eventually disagree with the first.
 
 ## TypeScript
 
@@ -107,11 +116,26 @@ with code, so a bad catalog change can be reverted cleanly.
 
 ## Tests
 
-Vitest. Not everything needs a test, but four things do, because they are the
+Vitest. Not everything needs a test, but six things do, because they are the
 places where a silent bug ruins the game rather than breaking it: the
 normalisation and matching functions, the daily permutation being stable for a
-given day and salt, verdict precedence, and session token signing and rejection
-of tampered tokens.
+given day and salt, verdict precedence, session token signing and rejection of
+tampered tokens, the candidate matcher in `scripts/lib/score.ts`, and the clip
+classifier in `scripts/lib/audio.ts`.
+
+The matcher's tests are regressions, not hypotheticals. Every case in
+`scripts/lib/score.test.ts` is a result a provider actually returned. When the
+resolver picks something wrong, add the real title and album as a case before
+changing the scoring, otherwise the next fix will bring the old bug back.
+
+The functions that shell out to ffmpeg are not unit tested; the rules they feed
+are. `classifyClip` is pure for that reason — deciding whether a clip is fit to
+play is testable without a network or a codec, while measuring one is not worth
+mocking. Running `npm run measure:catalog` for real is the test of the ffmpeg
+calls themselves.
+
+`scripts/` is typechecked too — `npm run typecheck` covers it. Operational code
+that writes to the catalog is exactly the code you do not want untyped.
 
 ## Never do these
 
@@ -119,4 +143,5 @@ Do not send the answer to the client before the game is over, in any field, in
 any shape. Do not put an upstream audio URL in a client-visible response. Do not
 seed the daily puzzle from anything a client can compute. Do not edit
 `catalog.json` by hand without running the validator. Do not add a dependency
-that needs a paid account.
+that needs a paid account. Do not write an `audio` block into the catalog for a
+clip nobody has listened to.

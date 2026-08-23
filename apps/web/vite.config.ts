@@ -8,7 +8,9 @@ export default defineConfig({
     alias: {
       // The shared package ships TypeScript source rather than a build step, so
       // Vite is pointed straight at it. Keep in sync with tsconfig.base paths.
-      '@bs/shared': fileURLToPath(new URL('../../packages/shared/src/index.ts', import.meta.url)),
+      '@bs/shared': fileURLToPath(
+        new URL('../../packages/shared/src/index.ts', import.meta.url),
+      ),
     },
   },
   server: {

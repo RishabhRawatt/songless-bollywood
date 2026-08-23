@@ -14,8 +14,15 @@ export const STAGES_MS = [100, 500, 1000, 2000, 4000, 8000] as const;
 
 export const MAX_ATTEMPTS = STAGES_MS.length;
 
-/** Longest window we ever play. Must stay well inside a 30s preview clip. */
-export const MAX_STAGE_MS = STAGES_MS[STAGES_MS.length - 1];
+/**
+ * Longest window we ever play. Must stay well inside a 30s preview clip.
+ *
+ * `Math.max` rather than the last element so this is plainly a `number`: indexing
+ * a tuple by a computed index types as possibly-undefined under
+ * `noUncheckedIndexedAccess`, which every caller would then have to defend
+ * against for no reason.
+ */
+export const MAX_STAGE_MS = Math.max(...STAGES_MS);
 
 /**
  * Day boundary for the daily puzzle. India Standard Time, not UTC — the
@@ -45,6 +52,23 @@ export const VERDICT_GLYPH = {
   SAME_SINGER: '🟦',
   WRONG: '🟥',
   SKIPPED: '⬜',
+} as const;
+
+/**
+ * What a verdict is called on screen.
+ *
+ * Lives here rather than in apps/web for the reason every verdict string does: the
+ * tokens have one home. It is also load-bearing for accessibility —
+ * docs/06-design-direction.md forbids communicating a verdict by colour alone, and
+ * CORRECT and SAME_FILM are deliberately the same marigold, so this text is the
+ * only thing that tells them apart.
+ */
+export const VERDICT_LABEL = {
+  CORRECT: 'Correct',
+  SAME_FILM: 'Same film',
+  SAME_SINGER: 'Same singer',
+  WRONG: 'Wrong',
+  SKIPPED: 'Skipped',
 } as const;
 
 /** Milliseconds of audio unlocked after `attemptsUsed` attempts. */

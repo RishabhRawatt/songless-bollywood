@@ -1,6 +1,7 @@
 /*
  * Design tokens from docs/06-design-direction.md. Values are committed now so
- * the palette lives in one place; the interface that uses them is Phase 3.
+ * the palette lives in one place. The .game rules below are provisional Phase 1
+ * scaffolding for the loop; Phase 3 implements the real interface.
  */
 :root {
   color-scheme: light;
@@ -36,27 +37,206 @@ body {
   line-height: 1.55;
 }
 
-.scaffold {
-  max-width: 38rem;
+.game {
+  max-width: 34rem;
   margin: 0 auto;
-  padding: 3rem 1.25rem;
+  padding: 2rem 1.25rem 4rem;
 }
 
-.scaffold h1 {
+.game__header h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 9vw, 4rem);
+  font-size: clamp(2.25rem, 8vw, 3.25rem);
   letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.game__mode {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.button {
+  font: inherit;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--tape);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.button--primary {
+  background: var(--tape);
+  color: var(--paper);
+}
+
+.button--play {
+  width: 100%;
+  padding: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  background: var(--marigold);
+  border-color: var(--tape);
+}
+
+.player__status {
+  margin: 0.5rem 0 1.5rem;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.attempts {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.attempt {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--tape) 20%, transparent);
+  border-left: 6px solid color-mix(in srgb, var(--tape) 20%, transparent);
+  border-radius: 2px;
+}
+
+/* The colour is a reinforcement, never the message: docs/06-design-direction.md
+   requires the verdict word, and correct and same-film share the same marigold. */
+.attempt--correct,
+.attempt--same_film,
+.attempt--same_singer,
+.attempt--wrong,
+.attempt--skipped {
+  border-left-color: var(--fill);
+  background: color-mix(in srgb, var(--fill) 16%, transparent);
+}
+
+.attempt--correct {
+  --fill: var(--verdict-correct);
+}
+.attempt--same_film {
+  --fill: var(--verdict-same-film);
+}
+.attempt--same_singer {
+  --fill: var(--verdict-same-singer);
+}
+.attempt--wrong {
+  --fill: var(--verdict-wrong);
+}
+.attempt--skipped {
+  --fill: var(--verdict-skipped);
+}
+
+.attempt__stage {
+  opacity: 0.6;
+  font-size: 0.8rem;
+}
+
+.attempt__verdict {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.search {
+  position: relative;
+}
+
+.search__field {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 2px solid var(--tape);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.search__list {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-height: 16rem;
+  overflow-y: auto;
+  background: #fff;
+  border: 2px solid var(--tape);
+  border-radius: 2px;
+}
+
+.search__option {
+  display: flex;
+  flex-direction: column;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+}
+
+.search__option.is-active,
+.search__option:hover {
+  background: color-mix(in srgb, var(--marigold) 35%, transparent);
+}
+
+.search__film {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.reveal {
+  margin-top: 2rem;
+  border-top: 2px solid var(--tape);
+  padding-top: 1rem;
+}
+
+.reveal h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
   margin: 0 0 0.5rem;
 }
 
-.scaffold h2 {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  margin: 2rem 0 0.25rem;
+.reveal__song {
+  font-size: 1.15rem;
+  margin: 0 0 0.25rem;
 }
 
-.lede {
-  margin-top: 0;
+.reveal__credits {
+  margin: 0 0 1rem;
+  opacity: 0.75;
+  font-size: 0.9rem;
+}
+
+/* Sentence and button on one line, so the button reads as a footnote to the
+   reveal rather than as the next thing you are supposed to do. */
+.game__again {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
 
 .mono,
