@@ -117,6 +117,9 @@ moved it, so if yours already says 15 you can read them and skip to step 9.
 
 ## 5 · Find the clips
 
+> Sections 5 to 9 assume the songs are already in the catalog. To add new ones,
+> `docs/10-adding-songs.md` covers writing the entry by hand and then rejoins here.
+
 ```bash
 npm run resolve:catalog
 ```

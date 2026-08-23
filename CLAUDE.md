@@ -17,6 +17,7 @@ anything substantial.
 | Coding standards | `docs/07-conventions.md` |
 | What to build next | `docs/08-roadmap.md` |
 | How to run it and check it works | `docs/09-runbook.md` |
+| How to add more songs to the catalog | `docs/10-adding-songs.md` |
 
 ## Current state
 

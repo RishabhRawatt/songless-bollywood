@@ -46,7 +46,15 @@
       "singers": ["Sukhwinder Singh", "Sapna Awasthi"],
       "musicDirector": "A R Rahman",
       "aliases": ["chhaiya chhaiya", "chaiya chaiya"],
-      "popularity": 3
+      "popularity": 3,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/81/6c/e7/816ce721-3a37-0e57-3aa7-c3e180c4b38c/mzaf_10595670915474775723.plus.aac.p.m4a",
+        "providerTrackId": "1130322151",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/chaiyya-chaiyya/1130322055?i=1130322151&uo=4"
+      }
     },
     {
       "songId": "tujhe-dekha-to-dilwale-dulhania-le-jayenge",
@@ -56,7 +64,15 @@
       "singers": ["Kumar Sanu", "Lata Mangeshkar"],
       "musicDirector": "Jatin-Lalit",
       "aliases": ["tujhe dekha to", "ddlj"],
-      "popularity": 4
+      "popularity": 4,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/df/53/2d/df532db9-42a5-1657-dc66-252a0fc951cf/mzaf_11264658299886102641.plus.aac.p.m4a",
+        "providerTrackId": "1352484512",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/tujhe-dekha-to/1352481624?i=1352484512&uo=4"
+      }
     },
     {
       "songId": "kajra-re-bunty-aur-babli",
@@ -84,7 +100,15 @@
       "singers": ["Udit Narayan", "Sadhana Sargam"],
       "musicDirector": "Jatin-Lalit",
       "aliases": ["pehla nasha pehla khumar"],
-      "popularity": 6
+      "popularity": 6,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/3c/41/d6/3c41d678-54cd-bc22-bb66-928c4e584f54/mzaf_11991940136628253012.plus.aac.p.m4a",
+        "providerTrackId": "1340749968",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/pehla-nasha/1340749725?i=1340749968&uo=4"
+      }
     },
     {
       "songId": "gulabi-aankhen-the-train",
@@ -300,6 +324,2191 @@
         "durationMs": 30000,
         "verifiedAt": "2026-08-23",
         "providerUrl": "https://music.apple.com/in/album/bekhayali/1468448737?i=1468448738&uo=4"
+      }
+    },
+    {
+      "songId": "lag-ja-gale-woh-kaun-thi",
+      "title": "Lag Ja Gale",
+      "film": "Woh Kaun Thi?",
+      "year": 1964,
+      "singers": ["Lata Mangeshkar"],
+      "musicDirector": "Madan Mohan",
+      "aliases": ["lag ja gale se", "lag ja gale ke phir"],
+      "popularity": 19
+    },
+    {
+      "songId": "ajeeb-dastan-hai-yeh-dil-apna-aur-preet-parai",
+      "title": "Ajeeb Dastan Hai Yeh",
+      "film": "Dil Apna Aur Preet Parai",
+      "year": 1960,
+      "singers": ["Lata Mangeshkar"],
+      "musicDirector": "Shankar-Jaikishan",
+      "aliases": ["ajeeb dastan"],
+      "popularity": 20,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/1a/2d/8f/1a2d8fdc-3ad3-ae98-8653-7ef5a572e248/mzaf_14684030486341732823.plus.aac.p.m4a",
+        "providerTrackId": "1366589371",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/ajib-dastan-hai-yeh/1366589042?i=1366589371&uo=4"
+      }
+    },
+    {
+      "songId": "pyaar-hua-iqrar-hua-shree-420",
+      "title": "Pyaar Hua Iqrar Hua",
+      "film": "Shree 420",
+      "year": 1955,
+      "singers": ["Manna Dey", "Lata Mangeshkar"],
+      "musicDirector": "Shankar-Jaikishan",
+      "aliases": ["pyaar hua ikrar hua"],
+      "popularity": 21,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/4e/8e/df/4e8edf61-a31f-9152-23c0-d571800f2156/mzaf_4665323666950959070.plus.aac.p.m4a",
+        "providerTrackId": "1368273140",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/pyar-hua-iqrar-hua/1368272707?i=1368273140&uo=4"
+      }
+    },
+    {
+      "songId": "mere-sapno-ki-rani-aradhana",
+      "title": "Mere Sapno Ki Rani",
+      "film": "Aradhana",
+      "year": 1969,
+      "singers": ["Kishore Kumar"],
+      "musicDirector": "S D Burman",
+      "aliases": ["mere sapno ki rani kab aayegi tu"],
+      "popularity": 22
+    },
+    {
+      "songId": "roop-tera-mastana-aradhana",
+      "title": "Roop Tera Mastana",
+      "film": "Aradhana",
+      "year": 1969,
+      "singers": ["Kishore Kumar"],
+      "musicDirector": "S D Burman",
+      "aliases": [],
+      "popularity": 23,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/12/fa/e2/12fae244-fe8b-2dc9-0470-50c22bd97cd9/mzaf_8178894081213564364.plus.aac.p.m4a",
+        "providerTrackId": "1338717833",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/roop-tera-mastana/1338717199?i=1338717833&uo=4"
+      }
+    },
+    {
+      "songId": "khaike-paan-banaraswala-don",
+      "title": "Khaike Paan Banaraswala",
+      "film": "Don",
+      "year": 1978,
+      "singers": ["Kishore Kumar"],
+      "musicDirector": "Kalyanji-Anandji",
+      "aliases": ["khaike paan banaras wala"],
+      "popularity": 24
+    },
+    {
+      "songId": "pal-pal-dil-ke-paas-blackmail",
+      "title": "Pal Pal Dil Ke Paas",
+      "film": "Blackmail",
+      "year": 1973,
+      "singers": ["Kishore Kumar"],
+      "musicDirector": "Kalyanji-Anandji",
+      "aliases": [],
+      "popularity": 25,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/b1/f3/f0/b1f3f0f3-b23a-1d2f-a2bb-3bcd18d73522/mzaf_7947270550795866790.plus.aac.p.m4a",
+        "providerTrackId": "1443458534",
+        "durationMs": 30021,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/pal-pal-dil-ke-paas/1443458331?i=1443458534&uo=4"
+      }
+    },
+    {
+      "songId": "kabhi-kabhie-mere-dil-mein-kabhi-kabhie",
+      "title": "Kabhi Kabhie Mere Dil Mein",
+      "film": "Kabhi Kabhie",
+      "year": 1976,
+      "singers": ["Mukesh"],
+      "musicDirector": "Khayyam",
+      "aliases": ["kabhi kabhi mere dil mein"],
+      "popularity": 26
+    },
+    {
+      "songId": "aap-ki-aankhon-mein-kuch-gareebon-ka-daata",
+      "title": "Aap Ki Aankhon Mein Kuch",
+      "film": "Ghar",
+      "year": 1978,
+      "singers": ["Kishore Kumar", "Lata Mangeshkar"],
+      "musicDirector": "R D Burman",
+      "aliases": [],
+      "popularity": 27,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/a5/10/3e/a5103ed3-c343-13b2-c9e6-25bf2b5c1f95/mzaf_10593919283108456541.plus.aac.p.m4a",
+        "providerTrackId": "1355012678",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/aap-ki-ankhon-mein-kuch-from-ghar/1355012655?i=1355012678&uo=4"
+      }
+    },
+    {
+      "songId": "nee-le-nee-le-ambar-par-kalakar",
+      "title": "Neele Neele Ambar Par",
+      "film": "Kalaakar",
+      "year": 1983,
+      "singers": ["Kishore Kumar"],
+      "musicDirector": "Bappi Lahiri",
+      "aliases": ["neele neele ambar par chand jab aaye"],
+      "popularity": 28,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/bf/57/ab/bf57ab52-1225-bc67-d7f9-b15c07324327/mzaf_10400357547411186303.plus.aac.p.m4a",
+        "providerTrackId": "1141318732",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/neele-neele-ambar-par-from-kalaakaar/1141318511?i=1141318732&uo=4"
+      }
+    },
+    {
+      "songId": "ek-ladki-ko-dekha-toh-1942-a-love-story",
+      "title": "Ek Ladki Ko Dekha To Aisa Laga",
+      "film": "1942: A Love Story",
+      "year": 1994,
+      "singers": ["Kumar Sanu"],
+      "musicDirector": "R D Burman",
+      "aliases": ["ek ladki ko dekha", "aisa laga"],
+      "popularity": 29
+    },
+    {
+      "songId": "pehla-pehla-pyar-hum-aapke-hain-koun",
+      "title": "Pehla Pehla Pyar",
+      "film": "Hum Aapke Hain Koun..!",
+      "year": 1994,
+      "singers": ["S P Balasubrahmanyam"],
+      "musicDirector": "Raam Laxman",
+      "aliases": [],
+      "popularity": 30,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/26/1b/54261b11-6766-b00c-88ca-e32a09efa82e/mzaf_7731434468085080572.plus.aac.p.m4a",
+        "providerTrackId": "1641853032",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/pehla-pehla-pyar/1641852571?i=1641853032&uo=4"
+      }
+    },
+    {
+      "songId": "humko-humise-chura-lo-mohabbatein",
+      "title": "Humko Humise Chura Lo",
+      "film": "Mohabbatein",
+      "year": 2000,
+      "singers": ["Lata Mangeshkar", "Udit Narayan"],
+      "musicDirector": "Jatin-Lalit",
+      "aliases": ["humko humise"],
+      "popularity": 31,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e6/b3/0c/e6b30cb2-b774-c947-4446-9b184f980d48/mzaf_16076865788994304214.plus.aac.p.m4a",
+        "providerTrackId": "673690042",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/humko-humise-chura-lo/673690004?i=673690042&uo=4"
+      }
+    },
+    {
+      "songId": "zara-zara-rehnaa-hai-terre-dil-mein",
+      "title": "Zara Zara",
+      "film": "Rehnaa Hai Terre Dil Mein",
+      "year": 2001,
+      "singers": ["Bombay Jayashri"],
+      "musicDirector": "Harris Jayaraj",
+      "aliases": ["zara zara behekta hai"],
+      "popularity": 32
+    },
+    {
+      "songId": "aao-milo-chalo-jab-we-met",
+      "title": "Aao Milo Chalo",
+      "film": "Jab We Met",
+      "year": 2007,
+      "singers": ["Shaan", "Ustad Sultan Khan"],
+      "musicDirector": "Pritam",
+      "aliases": [],
+      "popularity": 33,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ad/c9/33/adc933d6-999d-4975-51de-95a31f1f23d7/mzaf_8494934905098349518.plus.aac.p.m4a",
+        "providerTrackId": "1134725382",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/aao-milo-chalo/1134725343?i=1134725382&uo=4"
+      }
+    },
+    {
+      "songId": "tum-se-hi-jab-we-met",
+      "title": "Tum Se Hi",
+      "film": "Jab We Met",
+      "year": 2007,
+      "singers": ["Mohit Chauhan"],
+      "musicDirector": "Pritam",
+      "aliases": ["tum se hi din hota hai"],
+      "popularity": 34,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e7/39/b8/e739b870-54a1-8f33-57d5-3817108b8bd9/mzaf_16925921654959290990.plus.aac.p.m4a",
+        "providerTrackId": "1134725347",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/tum-se-hi/1134725343?i=1134725347&uo=4"
+      }
+    },
+    {
+      "songId": "yeh-ishq-hai-jab-we-met",
+      "title": "Yeh Ishq Hai",
+      "film": "Jab We Met",
+      "year": 2007,
+      "singers": ["Shreya Ghoshal"],
+      "musicDirector": "Pritam",
+      "aliases": ["yeh ishq hai ya rabba"],
+      "popularity": 35,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/03/05/e5/0305e587-259a-b430-8d63-e5e43b1715e8/mzaf_1397947645979200325.plus.aac.p.m4a",
+        "providerTrackId": "1134725348",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/ye-ishq-hai/1134725343?i=1134725348&uo=4"
+      }
+    },
+    {
+      "songId": "tum-se-milke-dil-ka-main-hoon-na",
+      "title": "Tumse Milke Dil Ka",
+      "film": "Main Hoon Na",
+      "year": 2004,
+      "singers": ["Sonu Nigam", "Mahalaxmi Iyer"],
+      "musicDirector": "Anu Malik",
+      "aliases": ["tumse milke dil ka hai jo haal"],
+      "popularity": 36,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/20/d1/b8/20d1b830-4fc4-5174-10b4-c44d217ea800/mzaf_242314311671544200.plus.aac.p.m4a",
+        "providerTrackId": "1120934453",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/tumse-milke-dil-ka/1120934166?i=1120934453&uo=4"
+      }
+    },
+    {
+      "songId": "main-yahan-tu-wahan-baghban",
+      "title": "Main Yahan Tu Wahan",
+      "film": "Baghban",
+      "year": 2003,
+      "singers": ["Amitabh Bachchan", "Alka Yagnik"],
+      "musicDirector": "Aadesh Shrivastava",
+      "aliases": [],
+      "popularity": 37,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/6f/ee/13/6fee13eb-7aeb-bbfe-8f96-d8ef4b60712c/mzaf_1976820913043041112.plus.aac.p.m4a",
+        "providerTrackId": "1139177674",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/main-yahan-tu-wahan/1139177550?i=1139177674&uo=4"
+      }
+    },
+    {
+      "songId": "do-pal-veer-zaara",
+      "title": "Do Pal",
+      "film": "Veer-Zaara",
+      "year": 2004,
+      "singers": ["Lata Mangeshkar", "Sonu Nigam"],
+      "musicDirector": "Madan Mohan",
+      "aliases": ["do pal ruka khwabon ka karwan"],
+      "popularity": 38,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d3/07/54/d307545a-aae9-0127-12b2-1b0b2ee5904c/mzaf_11177958550768726359.plus.aac.p.m4a",
+        "providerTrackId": "673583190",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/do-pal/673583135?i=673583190&uo=4"
+      }
+    },
+    {
+      "songId": "tere-liye-veer-zaara",
+      "title": "Tere Liye",
+      "film": "Veer-Zaara",
+      "year": 2004,
+      "singers": ["Lata Mangeshkar", "Roop Kumar Rathod"],
+      "musicDirector": "Madan Mohan",
+      "aliases": [],
+      "popularity": 39,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/7c/62/5d7c6266-dfb1-e097-15e4-91291cbb71d9/mzaf_7716574973238227353.plus.aac.p.m4a",
+        "providerTrackId": "673583141",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/tere-liye/673583135?i=673583141&uo=4"
+      }
+    },
+    {
+      "songId": "main-agar-kahoon-om-shanti-om",
+      "title": "Main Agar Kahoon",
+      "film": "Om Shanti Om",
+      "year": 2007,
+      "singers": ["Sonu Nigam", "Shreya Ghoshal"],
+      "musicDirector": "Vishal-Shekhar",
+      "aliases": [],
+      "popularity": 40,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6f/c6/6d/6fc66d9a-e830-b08a-ffe1-b67ed7d991e5/mzaf_5170129302151051752.plus.aac.p.m4a",
+        "providerTrackId": "1071079652",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/main-agar-kahoon/1071079468?i=1071079652&uo=4"
+      }
+    },
+    {
+      "songId": "ajab-si-om-shanti-om",
+      "title": "Ajab Si",
+      "film": "Om Shanti Om",
+      "year": 2007,
+      "singers": ["K K"],
+      "musicDirector": "Vishal-Shekhar",
+      "aliases": ["ajab si ajab si"],
+      "popularity": 41,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b3/85/3a/b3853a4c-fd96-2931-e0c6-9d7fe3df820a/mzaf_16535590035036654504.plus.aac.p.m4a",
+        "providerTrackId": "1071079478",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/ajab-si/1071079468?i=1071079478&uo=4"
+      }
+    },
+    {
+      "songId": "dard-e-disco-om-shanti-om",
+      "title": "Dard-E-Disco",
+      "film": "Om Shanti Om",
+      "year": 2007,
+      "singers": ["Sukhwinder Singh", "Caralisa Monteiro", "Nakash Aziz", "Vishal Dadlani"],
+      "musicDirector": "Vishal-Shekhar",
+      "aliases": ["dard e disco"],
+      "popularity": 42,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/32/ec/c932ec79-17ad-237f-9a65-e50dbfa278fe/mzaf_6194138917818143375.plus.aac.p.m4a",
+        "providerTrackId": "1071079631",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/dard-e-disco/1071079468?i=1071079631&uo=4"
+      }
+    },
+    {
+      "songId": "you-are-my-soniya-kabhi-khushi-kabhie-gham",
+      "title": "You Are My Soniya",
+      "film": "Kabhi Khushi Kabhie Gham",
+      "year": 2001,
+      "singers": ["Alka Yagnik", "Sonu Nigam"],
+      "musicDirector": "Jatin-Lalit",
+      "aliases": ["you are my sonia"],
+      "popularity": 43,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d8/53/d7/d853d75c-8c6a-9a9f-5ba3-6935c95bf4f8/mzaf_16690337702403925658.plus.aac.p.m4a",
+        "providerTrackId": "300388198",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/you-are-my-soniya/300388161?i=300388198&uo=4"
+      }
+    },
+    {
+      "songId": "bole-chudiyan-kabhi-khushi-kabhie-gham",
+      "title": "Bole Chudiyan",
+      "film": "Kabhi Khushi Kabhie Gham",
+      "year": 2001,
+      "singers": [
+        "Amitabh Bachchan",
+        "Jaya Bachchan",
+        "Shah Rukh Khan",
+        "Kajol",
+        "Hrithik Roshan",
+        "Kareena Kapoor"
+      ],
+      "musicDirector": "Jatin-Lalit",
+      "aliases": ["bole chudiyan bole kangna"],
+      "popularity": 44,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f4/2a/45/f42a4573-fb69-35de-f613-452240ae2132/mzaf_7059332756905048572.plus.aac.p.m4a",
+        "providerTrackId": "300388195",
+        "durationMs": 30022,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/bole-chudiyan/300388161?i=300388195&uo=4"
+      }
+    },
+    {
+      "songId": "suraj-hua-maddham-kabhi-khushi-kabhie-gham",
+      "title": "Suraj Hua Maddham",
+      "film": "Kabhi Khushi Kabhie Gham",
+      "year": 2001,
+      "singers": ["Sonu Nigam", "Alka Yagnik"],
+      "musicDirector": "Sandesh Shandilya",
+      "aliases": ["suraj hua madham"],
+      "popularity": 45,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/2b/a6/6f2ba694-ce02-553f-43f4-38e5d8c89343/mzaf_7581777528418496325.plus.aac.p.m4a",
+        "providerTrackId": "300388205",
+        "durationMs": 30010,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/suraj-hua-maddham/300388161?i=300388205&uo=4"
+      }
+    },
+    {
+      "songId": "maahi-ve-kal-ho-naa-ho",
+      "title": "Maahi Ve",
+      "film": "Kal Ho Naa Ho",
+      "year": 2003,
+      "singers": [
+        "Sadhana Sargam",
+        "Sujata Bhattacharya",
+        "Udit Narayan",
+        "Sonu Nigam",
+        "Shankar Mahadevan"
+      ],
+      "musicDirector": "Shankar-Ehsaan-Loy",
+      "aliases": ["maahi ve"],
+      "popularity": 46,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/35/38/75/3538750b-7a10-f07c-e100-01190a54ddb4/mzaf_2130822837600874432.plus.aac.p.m4a",
+        "providerTrackId": "300388928",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/maahi-ve/300388644?i=300388928&uo=4"
+      }
+    },
+    {
+      "songId": "its-the-time-to-disco-kal-ho-naa-ho",
+      "title": "It's the Time to Disco",
+      "film": "Kal Ho Naa Ho",
+      "year": 2003,
+      "singers": ["Vasundhara Das", "Shankar Mahadevan", "Loy Mendonsa", "Raman Mahadevan"],
+      "musicDirector": "Shankar-Ehsaan-Loy",
+      "aliases": ["its the time to disco"],
+      "popularity": 47,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/aa/56/84/aa5684b2-1723-3baf-f218-7b4b6777d4a8/mzaf_4868343062264457349.plus.aac.p.m4a",
+        "providerTrackId": "300388929",
+        "durationMs": 30002,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/its-the-time-to-disco/300388644?i=300388929&uo=4"
+      }
+    },
+    {
+      "songId": "pretty-woman-kal-ho-naa-ho",
+      "title": "Pretty Woman",
+      "film": "Kal Ho Naa Ho",
+      "year": 2003,
+      "singers": ["Shankar Mahadevan", "Ravi Khote"],
+      "musicDirector": "Shankar-Ehsaan-Loy",
+      "aliases": [],
+      "popularity": 48,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d3/f0/68/d3f06820-4398-f6e4-4603-1c93f11450f6/mzaf_13445506147409921183.plus.aac.p.m4a",
+        "providerTrackId": "300388932",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/pretty-woman/300388644?i=300388932&uo=4"
+      }
+    },
+    {
+      "songId": "main-hoon-na-main-hoon-na",
+      "title": "Main Hoon Na",
+      "film": "Main Hoon Na",
+      "year": 2004,
+      "singers": ["Sonu Nigam", "Shreya Ghoshal"],
+      "musicDirector": "Anu Malik",
+      "aliases": [],
+      "popularity": 49,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/82/9b/af/829baff1-3b06-0668-3d68-5d5857eeefbb/mzaf_14251817376458981190.plus.aac.p.m4a",
+        "providerTrackId": "1120934442",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/main-hoon-na/1120934166?i=1120934442&uo=4"
+      }
+    },
+    {
+      "songId": "tera-hone-laga-hoon-ajab-prem-ki-ghazab-kahani",
+      "title": "Tera Hone Laga Hoon",
+      "film": "Ajab Prem Ki Ghazab Kahani",
+      "year": 2009,
+      "singers": ["Atif Aslam", "Alisha Chinai"],
+      "musicDirector": "Pritam",
+      "aliases": [],
+      "popularity": 50,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/98/ba/68/98ba68fd-dbdf-9bb7-f2eb-efe3605382eb/mzaf_4425425378935698649.plus.aac.p.m4a",
+        "providerTrackId": "1537030225",
+        "durationMs": 30004,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/tera-hone-laga-hoon/1537029617?i=1537030225&uo=4"
+      }
+    },
+    {
+      "songId": "tu-jaane-na-ajab-prem-ki-ghazab-kahani",
+      "title": "Tu Jaane Na",
+      "film": "Ajab Prem Ki Ghazab Kahani",
+      "year": 2009,
+      "singers": ["Atif Aslam"],
+      "musicDirector": "Pritam",
+      "aliases": ["tu jaane na aa"],
+      "popularity": 51,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/06/7e/a9067efd-0925-6087-71bd-11155c2d3289/mzaf_15735148284263193215.plus.aac.p.m4a",
+        "providerTrackId": "1537030272",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/tu-jaane-na/1537029617?i=1537030272&uo=4"
+      }
+    },
+    {
+      "songId": "aa-jao-meri-tamanna-ajab-prem-ki-ghazab-kahani",
+      "title": "Aa Jao Meri Tamanna",
+      "film": "Ajab Prem Ki Ghazab Kahani",
+      "year": 2009,
+      "singers": ["Javed Ali", "Joanna"],
+      "musicDirector": "Pritam",
+      "aliases": [],
+      "popularity": 52,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/6a/10/986a1049-f296-8d1a-ba3e-700d723706c0/mzaf_8465709828692808415.plus.aac.p.m4a",
+        "providerTrackId": "1537029619",
+        "durationMs": 30004,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/aa-jao-meri-tamanna/1537029617?i=1537029619&uo=4"
+      }
+    },
+    {
+      "songId": "kabhi-kabhi-aditi-jaane-tu-ya-jaane-na",
+      "title": "Kabhi Kabhi Aditi",
+      "film": "Jaane Tu... Ya Jaane Na",
+      "year": 2008,
+      "singers": ["Rashid Ali"],
+      "musicDirector": "A R Rahman",
+      "aliases": ["kabhi kabhi aditi zindagi"],
+      "popularity": 53,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c3/e9/dd/c3e9ddfb-ba30-3528-d503-95061b5eda45/mzaf_9963733903703936100.plus.aac.p.m4a",
+        "providerTrackId": "1121136870",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/kabhi-kabhi-aditi/1121136760?i=1121136870&uo=4"
+      }
+    },
+    {
+      "songId": "nazrein-milana-nazrein-churana-jaane-tu-ya-jaane-na",
+      "title": "Nazrein Milana Nazrein Churana",
+      "film": "Jaane Tu... Ya Jaane Na",
+      "year": 2008,
+      "singers": [
+        "Benny Dayal",
+        "Satish Chakravarthy",
+        "A R Rahman",
+        "Sayonara Philip",
+        "Darshana"
+      ],
+      "musicDirector": "A R Rahman",
+      "aliases": [],
+      "popularity": 54,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/8d/bf/71/8dbf715b-f3e1-1648-6f67-d2ad2cf75f36/mzaf_2372236623143978902.plus.aac.p.m4a",
+        "providerTrackId": "1121136889",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/nazrein-milaana-nazrein-churaana/1121136760?i=1121136889&uo=4"
+      }
+    },
+    {
+      "songId": "tu-bole-main-boloon-jaane-tu-ya-jaane-na",
+      "title": "Tu Bole Main Boloon",
+      "film": "Jaane Tu... Ya Jaane Na",
+      "year": 2008,
+      "singers": ["A R Rahman", "Naresh Iyer"],
+      "musicDirector": "A R Rahman",
+      "aliases": [],
+      "popularity": 55,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/92/e8/c0/92e8c081-0712-e13e-3842-482ede2c812a/mzaf_8082849674817679197.plus.aac.p.m4a",
+        "providerTrackId": "1121136900",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/tu-bole-main-boloon/1121136760?i=1121136900&uo=4"
+      }
+    },
+    {
+      "songId": "ik-junoon-paint-it-red-zindagi-na-milegi-dobara",
+      "title": "Ik Junoon (Paint It Red)",
+      "film": "Zindagi Na Milegi Dobara",
+      "year": 2011,
+      "singers": ["Vishal Dadlani", "Shankar Mahadevan", "Ehsaan Noorani", "Gulraj Singh"],
+      "musicDirector": "Shankar-Ehsaan-Loy",
+      "aliases": ["ik junoon", "paint it red"],
+      "popularity": 56
+    },
+    {
+      "songId": "senorita-zindagi-na-milegi-dobara",
+      "title": "Senorita",
+      "film": "Zindagi Na Milegi Dobara",
+      "year": 2011,
+      "singers": ["Farhan Akhtar", "Hrithik Roshan", "Abhay Deol"],
+      "musicDirector": "Shankar-Ehsaan-Loy",
+      "aliases": ["senorita zindagi na milegi dobara"],
+      "popularity": 57,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e6/28/65/e6286549-b9c6-8daa-5bda-2781b66fef4d/mzaf_2977206563574508231.plus.aac.p.m4a",
+        "providerTrackId": "1116365492",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/se%C3%B1orita/1116365471?i=1116365492&uo=4"
+      }
+    },
+    {
+      "songId": "khwabon-ke-parindey-zindagi-na-milegi-dobara",
+      "title": "Khwabon Ke Parindey",
+      "film": "Zindagi Na Milegi Dobara",
+      "year": 2011,
+      "singers": ["Mohit Chauhan", "Alyssa Mendonsa"],
+      "musicDirector": "Shankar-Ehsaan-Loy",
+      "aliases": [],
+      "popularity": 58
+    },
+    {
+      "songId": "sooraj-ki-baahon-mein-zindagi-na-milegi-dobara",
+      "title": "Sooraj Ki Baahon Mein",
+      "film": "Zindagi Na Milegi Dobara",
+      "year": 2011,
+      "singers": ["Dominique Cerejo", "Clinton Cerejo", "Loy Mendonsa"],
+      "musicDirector": "Shankar-Ehsaan-Loy",
+      "aliases": ["suraj ki bahon mein"],
+      "popularity": 59,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/23/0e/0d/230e0d5a-45ee-a1b0-dc3f-090e7ba22173/mzaf_10686356023892612070.plus.aac.p.m4a",
+        "providerTrackId": "1116365499",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/sooraj-ki-baahon-mein/1116365471?i=1116365499&uo=4"
+      }
+    },
+    {
+      "songId": "subhanallah-yeh-jawaani-hai-deewani",
+      "title": "Subhanallah",
+      "film": "Yeh Jawaani Hai Deewani",
+      "year": 2013,
+      "singers": ["Sreerama Chandra", "Shilpa Rao"],
+      "musicDirector": "Pritam",
+      "aliases": [],
+      "popularity": 60,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/df/2d/0a/df2d0a46-8d30-7c00-b64b-b19b97dfc4ce/mzaf_7794898740509468514.plus.aac.p.m4a",
+        "providerTrackId": "1070912828",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/subhanallah/1070912669?i=1070912828&uo=4"
+      }
+    },
+    {
+      "songId": "dilliwali-girlfriend-yeh-jawaani-hai-deewani",
+      "title": "Dilliwaali Girlfriend",
+      "film": "Yeh Jawaani Hai Deewani",
+      "year": 2013,
+      "singers": ["Arijit Singh", "Sunidhi Chauhan"],
+      "musicDirector": "Pritam",
+      "aliases": ["dilli wali girlfriend"],
+      "popularity": 61,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/95/f6/5f/95f65f13-4a42-6b9a-2689-0b221473ea3b/mzaf_12878159079636166594.plus.aac.p.m4a",
+        "providerTrackId": "1070912823",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/dilliwaali-girlfriend/1070912669?i=1070912823&uo=4"
+      }
+    },
+    {
+      "songId": "ghagra-yeh-jawaani-hai-deewani",
+      "title": "Ghagra",
+      "film": "Yeh Jawaani Hai Deewani",
+      "year": 2013,
+      "singers": ["Rekha Bhardwaj", "Vishal Dadlani"],
+      "musicDirector": "Pritam",
+      "aliases": [],
+      "popularity": 62,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a1/6b/ca/a16bcab1-b22f-538d-dab0-1d31ecd98968/mzaf_11397127908347810085.plus.aac.p.m4a",
+        "providerTrackId": "1070912833",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/ghagra/1070912669?i=1070912833&uo=4"
+      }
+    },
+    {
+      "songId": "manjha-kai-po-che",
+      "title": "Manjha",
+      "film": "Kai Po Che!",
+      "year": 2013,
+      "singers": ["Amit Trivedi"],
+      "musicDirector": "Amit Trivedi",
+      "aliases": [],
+      "popularity": 63
+    },
+    {
+      "songId": "shubhaarambh-kai-po-che",
+      "title": "Shubhaarambh",
+      "film": "Kai Po Che!",
+      "year": 2013,
+      "singers": ["Shruti Pathak", "Divya Kumar"],
+      "musicDirector": "Amit Trivedi",
+      "aliases": ["shubharambh"],
+      "popularity": 64,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/05/24/ea052405-9719-6ffb-d792-588a37b1dd6f/mzaf_5264308015141700101.plus.aac.p.m4a",
+        "providerTrackId": "598527959",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/shubhaarambh/598527948?i=598527959&uo=4"
+      }
+    },
+    {
+      "songId": "nadaan-parindey-rockstar",
+      "title": "Nadaan Parindey",
+      "film": "Rockstar",
+      "year": 2011,
+      "singers": ["A R Rahman", "Mohit Chauhan"],
+      "musicDirector": "A R Rahman",
+      "aliases": ["nadaan parinde"],
+      "popularity": 65
+    },
+    {
+      "songId": "jo-bhi-main-rockstar",
+      "title": "Jo Bhi Main",
+      "film": "Rockstar",
+      "year": 2011,
+      "singers": ["Mohit Chauhan"],
+      "musicDirector": "A R Rahman",
+      "aliases": ["jo bhi main kehna chahoon"],
+      "popularity": 66,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ef/bc/4f/efbc4f8c-bb7f-071b-6ecc-f7496faf8f19/mzaf_14765599621582725916.plus.aac.p.m4a",
+        "providerTrackId": "1123241859",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/jo-bhi-main/1123241840?i=1123241859&uo=4"
+      }
+    },
+    {
+      "songId": "phir-se-ud-chala-rockstar",
+      "title": "Phir Se Ud Chala",
+      "film": "Rockstar",
+      "year": 2011,
+      "singers": ["Mohit Chauhan"],
+      "musicDirector": "A R Rahman",
+      "aliases": [],
+      "popularity": 67,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/97/7a/c9/977ac997-d8ee-b1af-f11f-432c3bba6283/mzaf_9965615249581096221.plus.aac.p.m4a",
+        "providerTrackId": "1123241858",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/phir-se-ud-chala/1123241840?i=1123241858&uo=4"
+      }
+    },
+    {
+      "songId": "sadda-haq-rockstar",
+      "title": "Sadda Haq",
+      "film": "Rockstar",
+      "year": 2011,
+      "singers": ["Mohit Chauhan"],
+      "musicDirector": "A R Rahman",
+      "aliases": ["sadda haq aithe rakh"],
+      "popularity": 68,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/89/0e/40/890e400f-e4a0-90aa-b84f-7ce0ef1212a6/mzaf_15553509097498052339.plus.aac.p.m4a",
+        "providerTrackId": "1123241930",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/saadda-haq/1123241840?i=1123241930&uo=4"
+      }
+    },
+    {
+      "songId": "agar-tum-saath-ho-tamasha",
+      "title": "Agar Tum Saath Ho",
+      "film": "Tamasha",
+      "year": 2015,
+      "singers": ["Alka Yagnik", "Arijit Singh"],
+      "musicDirector": "A R Rahman",
+      "aliases": [],
+      "popularity": 69,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/b1/ef/60/b1ef60e4-edb1-9c6c-831c-63156a648460/mzaf_1954453039481622269.plus.aac.p.m4a",
+        "providerTrackId": "1071074558",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/agar-tum-saath-ho/1071074537?i=1071074558&uo=4"
+      }
+    },
+    {
+      "songId": "matargashti-tamasha",
+      "title": "Matargashti",
+      "film": "Tamasha",
+      "year": 2015,
+      "singers": ["Mohit Chauhan"],
+      "musicDirector": "A R Rahman",
+      "aliases": [],
+      "popularity": 70,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/a5/37/bd/a537bd7b-f782-3cd2-b811-687b6f428cfa/mzaf_14858435388310886095.plus.aac.p.m4a",
+        "providerTrackId": "1071074554",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/matargashti/1071074537?i=1071074554&uo=4"
+      }
+    },
+    {
+      "songId": "wat-wat-wat-tamasha",
+      "title": "Wat Wat Wat",
+      "film": "Tamasha",
+      "year": 2015,
+      "singers": ["Arijit Singh", "Shashwat Singh"],
+      "musicDirector": "A R Rahman",
+      "aliases": ["wat wat wat tamasha"],
+      "popularity": 71,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/9f/e2/e3/9fe2e3f4-8612-5a73-a762-76e3dd6dd600/mzaf_4896069429208075865.plus.aac.p.m4a",
+        "providerTrackId": "1071074681",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/wat-wat-wat/1071074537?i=1071074681&uo=4"
+      }
+    },
+    {
+      "songId": "kun-faya-kun-rockstar-alt",
+      "title": "Aur Ho",
+      "film": "Rockstar",
+      "year": 2011,
+      "singers": ["Mohit Chauhan", "Alma Ferovic"],
+      "musicDirector": "A R Rahman",
+      "aliases": [],
+      "popularity": 72,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/f6/7f/b9/f67fb965-234b-8ecb-3edc-2a9cc78f3cc6/mzaf_11008270697022824300.plus.aac.p.m4a",
+        "providerTrackId": "1123241924",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/aur-ho/1123241840?i=1123241924&uo=4"
+      }
+    },
+    {
+      "songId": "samjhawan-humpty-sharma-ki-dulhania",
+      "title": "Samjhawan",
+      "film": "Humpty Sharma Ki Dulhania",
+      "year": 2014,
+      "singers": ["Arijit Singh", "Shreya Ghoshal"],
+      "musicDirector": "Sharib-Toshi",
+      "aliases": ["samjhawan ki"],
+      "popularity": 73,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/06/39/65063981-71d1-0ac9-27a8-3d5d4aaae812/mzaf_10463263695656246233.plus.aac.p.m4a",
+        "providerTrackId": "887456975",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/samjhawan/887456898?i=887456975&uo=4"
+      }
+    },
+    {
+      "songId": "saturday-saturday-humpty-sharma-ki-dulhania",
+      "title": "Saturday Saturday",
+      "film": "Humpty Sharma Ki Dulhania",
+      "year": 2014,
+      "singers": ["Indeep Bakshi", "Akriti Kakar", "Badshah"],
+      "musicDirector": "Sharib-Toshi",
+      "aliases": [],
+      "popularity": 74,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3f/36/ec/3f36ec8a-06b8-f14d-c715-b80e1526d4a2/mzaf_1485983431588059130.plus.aac.p.m4a",
+        "providerTrackId": "887456974",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/saturday-saturday/887456898?i=887456974&uo=4"
+      }
+    },
+    {
+      "songId": "kar-gayi-chull-kapoor-and-sons",
+      "title": "Kar Gayi Chull",
+      "film": "Kapoor & Sons",
+      "year": 2016,
+      "singers": ["Badshah", "Fazilpuria", "Sukriti Kakar", "Neha Kakkar"],
+      "musicDirector": "Badshah",
+      "aliases": ["kar gayi chull"],
+      "popularity": 75,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/74/47/46/744746c6-7f93-1786-6a87-ba7d96b483e3/mzaf_16355735980022755924.plus.aac.p.m4a",
+        "providerTrackId": "1756254589",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/kar-gayi-chull-from-kapoor-sons-since-1921/1756254281?i=1756254589&uo=4"
+      }
+    },
+    {
+      "songId": "bolna-kapoor-and-sons",
+      "title": "Bolna",
+      "film": "Kapoor & Sons",
+      "year": 2016,
+      "singers": ["Arijit Singh", "Asees Kaur"],
+      "musicDirector": "Tanishk Bagchi",
+      "aliases": [],
+      "popularity": 76,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c6/4e/41/c64e41aa-2b2b-be40-0bbc-d237daff9384/mzaf_744782137302542911.plus.aac.p.m4a",
+        "providerTrackId": "1088788682",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/bolna/1088788675?i=1088788682&uo=4"
+      }
+    },
+    {
+      "songId": "budhu-sa-mann-kapoor-and-sons",
+      "title": "Buddhu Sa Mann",
+      "film": "Kapoor & Sons",
+      "year": 2016,
+      "singers": ["Amaal Mallik", "Armaan Malik"],
+      "musicDirector": "Amaal Mallik",
+      "aliases": ["budhu sa mann"],
+      "popularity": 77,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4e/aa/ae/4eaaae85-8f1a-5aaf-9abd-b661ab56bdba/mzaf_9732353596182792915.plus.aac.p.m4a",
+        "providerTrackId": "1088788684",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/buddhu-sa-mann/1088788675?i=1088788684&uo=4"
+      }
+    },
+    {
+      "songId": "nashe-si-chadh-gayi-befikre",
+      "title": "Nashe Si Chadh Gayi",
+      "film": "Befikre",
+      "year": 2016,
+      "singers": ["Arijit Singh"],
+      "musicDirector": "Vishal-Shekhar",
+      "aliases": [],
+      "popularity": 78,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/d1/25/afd125f4-14ec-96db-f041-734b2be25ebf/mzaf_16119343562690640430.plus.aac.p.m4a",
+        "providerTrackId": "1181809040",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/nashe-si-chadh-gayi/1181809037?i=1181809040&uo=4"
+      }
+    },
+    {
+      "songId": "ude-dil-befikre",
+      "title": "Ude Dil Befikre",
+      "film": "Befikre",
+      "year": 2016,
+      "singers": ["Benny Dayal"],
+      "musicDirector": "Vishal-Shekhar",
+      "aliases": ["ude dil befikre"],
+      "popularity": 79,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/51/6d/3d/516d3d80-cb41-cff0-4512-c80eaedadb17/mzaf_12175454472408495570.plus.aac.p.m4a",
+        "providerTrackId": "1181809041",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/ude-dil-befikre/1181809037?i=1181809041&uo=4"
+      }
+    },
+    {
+      "songId": "the-breakup-song-ae-dil-hai-mushkil",
+      "title": "The Breakup Song",
+      "film": "Ae Dil Hai Mushkil",
+      "year": 2016,
+      "singers": ["Arijit Singh", "Badshah", "Jonita Gandhi", "Nakash Aziz"],
+      "musicDirector": "Pritam",
+      "aliases": [],
+      "popularity": 80,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/da/9f/97/da9f97db-8166-2a2b-9d17-f39bad669fec/mzaf_2946091284630161949.plus.aac.p.m4a",
+        "providerTrackId": "1169015786",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/the-breakup-song/1169015635?i=1169015786&uo=4"
+      }
+    },
+    {
+      "songId": "cutiepie-ae-dil-hai-mushkil",
+      "title": "Cutiepie",
+      "film": "Ae Dil Hai Mushkil",
+      "year": 2016,
+      "singers": ["Pritam", "Nakash Aziz", "Arijit Singh", "Badshah", "Amit Mishra"],
+      "musicDirector": "Pritam",
+      "aliases": [],
+      "popularity": 81,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/3f/33/5c3f331c-42c9-49b3-7f37-c4d63281a348/mzaf_246153374526810785.plus.aac.p.m4a",
+        "providerTrackId": "1169015787",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/cutiepie/1169015635?i=1169015787&uo=4"
+      }
+    },
+    {
+      "songId": "gerua-dilwale",
+      "title": "Gerua",
+      "film": "Dilwale",
+      "year": 2015,
+      "singers": ["Arijit Singh", "Antara Mitra"],
+      "musicDirector": "Pritam",
+      "aliases": ["rang de tu mohe gerua"],
+      "popularity": 82,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bf/6e/24/bf6e24d8-d4d5-1cac-adc6-4a0fc07e98da/mzaf_14186979808495752044.plus.aac.p.m4a",
+        "providerTrackId": "1057567670",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/gerua/1057567669?i=1057567670&uo=4"
+      }
+    },
+    {
+      "songId": "manma-emotion-jaage-re-dilwale",
+      "title": "Manma Emotion Jaage Re",
+      "film": "Dilwale",
+      "year": 2015,
+      "singers": ["Amit Mishra", "Anushkamanchanda", "Antara Mitra"],
+      "musicDirector": "Pritam",
+      "aliases": ["manma emotion"],
+      "popularity": 83
+    },
+    {
+      "songId": "tukur-tukur-dilwale",
+      "title": "Tukur Tukur",
+      "film": "Dilwale",
+      "year": 2015,
+      "singers": ["Arijit Singh", "Kanika Kapoor", "Neha Kakkar", "Nakash Aziz", "Shahrukh Khan"],
+      "musicDirector": "Pritam",
+      "aliases": [],
+      "popularity": 84,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cb/27/1a/cb271a0e-6306-807d-5929-a2831336757c/mzaf_10763513339767843620.plus.aac.p.m4a",
+        "providerTrackId": "1057567678",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/tukur-tukur/1057567669?i=1057567678&uo=4"
+      }
+    },
+    {
+      "songId": "gallan-goodiyaan-dil-dhadakne-do",
+      "title": "Gallan Goodiyaan",
+      "film": "Dil Dhadakne Do",
+      "year": 2015,
+      "singers": [
+        "Yashita Sharma",
+        "Manish Kumar Tipu",
+        "Farhan Akhtar",
+        "Shankar Mahadevan",
+        "Sukhwinder Singh"
+      ],
+      "musicDirector": "Shankar-Ehsaan-Loy",
+      "aliases": ["gallan goodiyan"],
+      "popularity": 85,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/b1/65/0ab165c2-5461-139b-3361-43d39f4f7f77/mzaf_13810064433892693288.plus.aac.p.m4a",
+        "providerTrackId": "1071192712",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/gallan-goodiyaan/1071191851?i=1071192712&uo=4"
+      }
+    },
+    {
+      "songId": "pehli-baar-dil-dhadakne-do",
+      "title": "Pehli Baar",
+      "film": "Dil Dhadakne Do",
+      "year": 2015,
+      "singers": ["Sukriti Kakar", "Siddharth Mahadevan"],
+      "musicDirector": "Shankar-Ehsaan-Loy",
+      "aliases": [],
+      "popularity": 86,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/f0/72/61f072dd-edca-a6f7-6ee1-5efa7b5720b1/mzaf_4139522683009497661.plus.aac.p.m4a",
+        "providerTrackId": "1071192707",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/pehli-baar/1071191851?i=1071192707&uo=4"
+      }
+    },
+    {
+      "songId": "dil-dhadakne-do-title-song",
+      "title": "Dil Dhadakne Do",
+      "film": "Dil Dhadakne Do",
+      "year": 2015,
+      "singers": ["Joi Barua", "Shankar Mahadevan"],
+      "musicDirector": "Shankar-Ehsaan-Loy",
+      "aliases": [],
+      "popularity": 87,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f5/78/1d/f5781d22-9376-f5a3-fdbf-b918d9aa5371/mzaf_14273145849296270805.plus.aac.p.m4a",
+        "providerTrackId": "1209384766",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/dil-dhadakne-do-from-dil-dhadakne-do/1209384677?i=1209384766&uo=4"
+      }
+    },
+    {
+      "songId": "chittiyaan-kalaiyaan-roy",
+      "title": "Chittiyaan Kalaiyaan",
+      "film": "Roy",
+      "year": 2015,
+      "singers": ["Kanika Kapoor"],
+      "musicDirector": "Meet Bros Anjjan",
+      "aliases": ["chittiyan kalaiyan"],
+      "popularity": 88,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/89/fa/5a/89fa5a7b-fd32-1d3f-18d7-12a43e5ab745/mzaf_16144035490772213674.plus.aac.p.m4a",
+        "providerTrackId": "1111829466",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/chittiyaan-kalaiyaan/1111829450?i=1111829466&uo=4"
+      }
+    },
+    {
+      "songId": "sooraj-dooba-hai-roy",
+      "title": "Sooraj Dooba Hain",
+      "film": "Roy",
+      "year": 2015,
+      "singers": ["Arijit Singh", "Aditi Singh Sharma"],
+      "musicDirector": "Amaal Mallik",
+      "aliases": ["suraj dooba hai"],
+      "popularity": 89,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/be/66/f3be66d2-7d04-a46a-5461-fca00fec1eac/mzaf_14629173701620458221.plus.aac.p.m4a",
+        "providerTrackId": "1111829464",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/sooraj-dooba-hain/1111829450?i=1111829464&uo=4"
+      }
+    },
+    {
+      "songId": "aaj-se-teri-padman",
+      "title": "Aaj Se Teri",
+      "film": "Pad Man",
+      "year": 2018,
+      "singers": ["Arijit Singh"],
+      "musicDirector": "Amit Trivedi",
+      "aliases": [],
+      "popularity": 90,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/62/b8/37/62b83714-c9bb-42cd-8dc6-0de2c0cc7733/mzaf_3208783426827863123.plus.aac.p.m4a",
+        "providerTrackId": "1529528176",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/aaj-se-teri/1529528175?i=1529528176&uo=4"
+      }
+    },
+    {
+      "songId": "padman-title-song",
+      "title": "Pad Man",
+      "film": "Pad Man",
+      "year": 2018,
+      "singers": ["Mika Singh"],
+      "musicDirector": "Amit Trivedi",
+      "aliases": [],
+      "popularity": 91
+    },
+    {
+      "songId": "dilbar-satyameva-jayate",
+      "title": "Dilbar",
+      "film": "Satyameva Jayate",
+      "year": 2018,
+      "singers": ["Neha Kakkar", "Dhvani Bhanushali", "Ikka"],
+      "musicDirector": "Tanishk Bagchi",
+      "aliases": [],
+      "popularity": 92,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/3a/b2/07/3ab2077f-971a-5c6d-4cf4-b3d944d4e437/mzaf_9935112193999647026.plus.aac.p.m4a",
+        "providerTrackId": "1407156328",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/dilbar-from-satyameva-jayate/1407156321?i=1407156328&uo=4"
+      }
+    },
+    {
+      "songId": "aankh-marey-simmba",
+      "title": "Aankh Marey",
+      "film": "Simmba",
+      "year": 2018,
+      "singers": ["Neha Kakkar", "Mika Singh", "Kumar Sanu"],
+      "musicDirector": "Tanishk Bagchi",
+      "aliases": ["aankh maare"],
+      "popularity": 93,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/a0/7a/91a07a10-8b2d-d802-42a8-f650d9981a89/mzaf_10735478748640447377.plus.aac.p.m4a",
+        "providerTrackId": "1447936149",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/aankh-marey/1447936145?i=1447936149&uo=4"
+      }
+    },
+    {
+      "songId": "apna-time-aayega-gully-boy",
+      "title": "Apna Time Aayega",
+      "film": "Gully Boy",
+      "year": 2019,
+      "singers": ["Ranveer Singh"],
+      "musicDirector": "Dub Sharma",
+      "aliases": [],
+      "popularity": 94,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a1/63/58/a1635896-5507-40f7-d6d4-bab46ff3dd67/mzaf_5279779209946689751.plus.aac.p.m4a",
+        "providerTrackId": "1529556364",
+        "durationMs": 30016,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/apna-time-aayega/1529556349?i=1529556364&uo=4"
+      }
+    },
+    {
+      "songId": "apna-time-aayega-gully-boy-reprise",
+      "title": "Mere Gully Mein",
+      "film": "Gully Boy",
+      "year": 2019,
+      "singers": ["Ranveer Singh", "Divine", "Naezy"],
+      "musicDirector": "Rishi Rich",
+      "aliases": [],
+      "popularity": 95,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/67/69/da67692c-8e6f-7ef1-ba30-7fb48fdae7b9/mzaf_5639533648778078727.plus.aac.p.m4a",
+        "providerTrackId": "1529556351",
+        "durationMs": 30011,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/mere-gully-mein/1529556349?i=1529556351&uo=4"
+      }
+    },
+    {
+      "songId": "azadi-gully-boy",
+      "title": "Azadi",
+      "film": "Gully Boy",
+      "year": 2019,
+      "singers": ["Divine", "Dub Sharma"],
+      "musicDirector": "Dub Sharma",
+      "aliases": ["azadi gully boy"],
+      "popularity": 96,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ee/87/1a/ee871a04-807f-de11-fc2c-7470206f5289/mzaf_5885409897607321653.plus.aac.p.m4a",
+        "providerTrackId": "1529556360",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/azadi/1529556349?i=1529556360&uo=4"
+      }
+    },
+    {
+      "songId": "ghungroo-war",
+      "title": "Ghungroo",
+      "film": "War",
+      "year": 2019,
+      "singers": ["Arijit Singh", "Shilpa Rao"],
+      "musicDirector": "Vishal-Shekhar",
+      "aliases": [],
+      "popularity": 97,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d1/90/95/d190958b-cb33-34b6-83d2-4d88b6ff1348/mzaf_8015651280578447253.plus.aac.p.m4a",
+        "providerTrackId": "1478998926",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/ghungroo-from-war/1478998925?i=1478998926&uo=4"
+      }
+    },
+    {
+      "songId": "jai-jai-shivshankar-war",
+      "title": "Jai Jai Shivshankar",
+      "film": "War",
+      "year": 2019,
+      "singers": ["Vishal Dadlani", "Benny Dayal"],
+      "musicDirector": "Vishal-Shekhar",
+      "aliases": [],
+      "popularity": 98,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/8a/04/e48a0460-d925-765f-44cc-f70ae10eb4ed/mzaf_12027195161142657437.plus.aac.p.m4a",
+        "providerTrackId": "1481956482",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/jai-jai-shivshankar/1481956479?i=1481956482&uo=4"
+      }
+    },
+    {
+      "songId": "o-saki-saki-batla-house",
+      "title": "O Saki Saki",
+      "film": "Batla House",
+      "year": 2019,
+      "singers": ["Neha Kakkar", "Tulsi Kumar", "B Praak"],
+      "musicDirector": "Tanishk Bagchi",
+      "aliases": ["o saaki saaki"],
+      "popularity": 99,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/1f/4c/541f4c11-8f3a-d751-811b-f43f00caa275/mzaf_10021337498860837641.plus.aac.p.m4a",
+        "providerTrackId": "1476658854",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/o-saki-saki/1476658852?i=1476658854&uo=4"
+      }
+    },
+    {
+      "songId": "muqabla-street-dancer-3d",
+      "title": "Muqabla",
+      "film": "Street Dancer 3D",
+      "year": 2020,
+      "singers": ["Yash Narvekar", "Parampara Tandon"],
+      "musicDirector": "Tanishk Bagchi",
+      "aliases": ["muqabla muqabla"],
+      "popularity": 100,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/3a/46/f03a46f9-bc9e-81a1-aad4-901b9630ba94/mzaf_11070419917352785106.plus.aac.p.m4a",
+        "providerTrackId": "1498888985",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/muqabla/1498888984?i=1498888985&uo=4"
+      }
+    },
+    {
+      "songId": "garmi-street-dancer-3d",
+      "title": "Garmi",
+      "film": "Street Dancer 3D",
+      "year": 2020,
+      "singers": ["Badshah", "Neha Kakkar"],
+      "musicDirector": "Badshah",
+      "aliases": [],
+      "popularity": 101
+    },
+    {
+      "songId": "illegal-weapon-2-0-street-dancer-3d",
+      "title": "Illegal Weapon 2.0",
+      "film": "Street Dancer 3D",
+      "year": 2020,
+      "singers": ["Jasmine Sandlas", "Garry Sandhu"],
+      "musicDirector": "Tanishk Bagchi",
+      "aliases": ["illegal weapon"],
+      "popularity": 102,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/33/5d/14/335d142e-2312-0954-695b-87ae87d4c358/mzaf_1342235608524376736.plus.aac.p.m4a",
+        "providerTrackId": "1498889227",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/illegal-weapon-2-0/1498888984?i=1498889227&uo=4"
+      }
+    },
+    {
+      "songId": "raataan-lambiyan-shershaah",
+      "title": "Raataan Lambiyan",
+      "film": "Shershaah",
+      "year": 2021,
+      "singers": ["Jubin Nautiyal", "Asees Kaur"],
+      "musicDirector": "Tanishk Bagchi",
+      "aliases": ["raataan lambiyan"],
+      "popularity": 103,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/0c/38/990c381b-0530-8c0d-87a9-18b050b97f0a/mzaf_10418866714500530894.plus.aac.p.m4a",
+        "providerTrackId": "1580955743",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/raataan-lambiyan/1580955738?i=1580955743&uo=4"
+      }
+    },
+    {
+      "songId": "mann-bharryaa-2-0-shershaah",
+      "title": "Mann Bharryaa 2.0",
+      "film": "Shershaah",
+      "year": 2021,
+      "singers": ["B Praak"],
+      "musicDirector": "B Praak",
+      "aliases": ["mann bharrya 2.0"],
+      "popularity": 104,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/68/13/0c68133c-e96d-386a-9406-d712a8fe2457/mzaf_3101866733484517223.plus.aac.p.m4a",
+        "providerTrackId": "1580899606",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/mann-bharryaa-2-0-from-shershaah/1580899602?i=1580899606&uo=4"
+      }
+    },
+    {
+      "songId": "kabhii-tumhe-shershaah",
+      "title": "Kabhii Tumhhe",
+      "film": "Shershaah",
+      "year": 2021,
+      "singers": ["Darshan Raval"],
+      "musicDirector": "Javed-Mohsin",
+      "aliases": ["kabhi tumhe yaad meri aaye"],
+      "popularity": 105,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c1/8d/ab/c18dabca-9b5b-2893-51f2-6f5fcf006e7e/mzaf_13602194622766556106.plus.aac.p.m4a",
+        "providerTrackId": "1580956030",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/kabhii-tumhhe/1580955738?i=1580956030&uo=4"
+      }
+    },
+    {
+      "songId": "kesariya-brahmastra",
+      "title": "Kesariya",
+      "film": "Brahmastra: Part One – Shiva",
+      "year": 2022,
+      "singers": ["Arijit Singh"],
+      "musicDirector": "Pritam",
+      "aliases": ["kesariya tera ishq hai piya"],
+      "popularity": 106,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/38/4c/5c/384c5c8f-3ff8-e457-b2f7-3158ce108649/mzaf_12389299033886433185.plus.aac.p.m4a",
+        "providerTrackId": "1635014240",
+        "durationMs": 30018,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/kesariya-from-brahmastra/1635013814?i=1635014240&uo=4"
+      }
+    },
+    {
+      "songId": "deva-deva-brahmastra",
+      "title": "Deva Deva",
+      "film": "Brahmastra: Part One – Shiva",
+      "year": 2022,
+      "singers": ["Arijit Singh", "Jonita Gandhi"],
+      "musicDirector": "Pritam",
+      "aliases": [],
+      "popularity": 107,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/24/61/2a/24612a7d-c42b-90a5-c980-07f4db2eee6f/mzaf_4575238190575326306.plus.aac.p.m4a",
+        "providerTrackId": "1638680267",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/deva-deva-from-brahmastra/1638680266?i=1638680267&uo=4"
+      }
+    },
+    {
+      "songId": "dance-ka-bhoot-brahmastra",
+      "title": "Dance Ka Bhoot",
+      "film": "Brahmastra: Part One – Shiva",
+      "year": 2022,
+      "singers": ["Arijit Singh"],
+      "musicDirector": "Pritam",
+      "aliases": [],
+      "popularity": 108,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/dd/66/30/dd663098-258e-aea5-7bfa-706cf4874fb1/mzaf_1882567308029774756.plus.aac.p.m4a",
+        "providerTrackId": "1641662336",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/dance-ka-bhoot-from-brahmastra/1641662328?i=1641662336&uo=4"
+      }
+    },
+    {
+      "songId": "what-jhumka-rocky-aur-rani-kii-prem-kahaani",
+      "title": "What Jhumka?",
+      "film": "Rocky Aur Rani Kii Prem Kahaani",
+      "year": 2023,
+      "singers": ["Arijit Singh", "Jonita Gandhi", "Ranveer Singh"],
+      "musicDirector": "Pritam",
+      "aliases": ["what jhumka"],
+      "popularity": 109,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/ba/25/93ba25e4-40f1-7a27-0045-382fbc9b5995/mzaf_14137462857523698264.plus.aac.p.m4a",
+        "providerTrackId": "1696969405",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/what-jhumka-from-rocky-aur-rani-kii-prem-kahaani/1696969400?i=1696969405&uo=4"
+      }
+    },
+    {
+      "songId": "tum-kya-mile-rocky-aur-rani-kii-prem-kahaani",
+      "title": "Tum Kya Mile",
+      "film": "Rocky Aur Rani Kii Prem Kahaani",
+      "year": 2023,
+      "singers": ["Arijit Singh", "Shreya Ghoshal"],
+      "musicDirector": "Pritam",
+      "aliases": [],
+      "popularity": 110,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/22/f8/f1/22f8f120-e3cb-31ed-2bf5-b217c1b17873/mzaf_15170293722669283908.plus.aac.p.m4a",
+        "providerTrackId": "1694486810",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/tum-kya-mile-from-rocky-aur-rani-kii-prem-kahaani/1694486645?i=1694486810&uo=4"
+      }
+    },
+    {
+      "songId": "ve-kamleya-rocky-aur-rani-kii-prem-kahaani",
+      "title": "Ve Kamleya",
+      "film": "Rocky Aur Rani Kii Prem Kahaani",
+      "year": 2023,
+      "singers": ["Arijit Singh", "Shreya Ghoshal", "Varun Grover", "Roshan Abbas"],
+      "musicDirector": "Pritam",
+      "aliases": [],
+      "popularity": 111,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/30/af/79/30af790f-5576-5307-e436-29e949ae6388/mzaf_3370475763365409547.plus.aac.p.m4a",
+        "providerTrackId": "1698183046",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/ve-kamleya-from-rocky-aur-rani-kii-prem-kahaani/1698182755?i=1698183046&uo=4"
+      }
+    },
+    {
+      "songId": "teri-baaton-mein-aisa-uljha-jiya-title-song",
+      "title": "Teri Baaton Mein Aisa Uljha Jiya",
+      "film": "Teri Baaton Mein Aisa Uljha Jiya",
+      "year": 2024,
+      "singers": ["Raghav", "Tanishk Bagchi", "Asees Kaur"],
+      "musicDirector": "Tanishk Bagchi",
+      "aliases": ["teri baaton mein"],
+      "popularity": 112
+    },
+    {
+      "songId": "akhiyaan-gulaab-teri-baaton-mein-aisa-uljha-jiya",
+      "title": "Akhiyaan Gulaab",
+      "film": "Teri Baaton Mein Aisa Uljha Jiya",
+      "year": 2024,
+      "singers": ["Mitraz"],
+      "musicDirector": "Mitraz",
+      "aliases": ["akhiyan gulaab"],
+      "popularity": 113,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/3c/08/77/3c087753-c098-f9f8-aaf5-005ca52c9e6d/mzaf_1354152336711529066.plus.aac.p.m4a",
+        "providerTrackId": "1726548488",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/akhiyaan-gulaab-from-teri-baaton-mein-aisa-uljha-jiya/1726548487?i=1726548488&uo=4"
+      }
+    },
+    {
+      "songId": "sajni-laapataa-ladies",
+      "title": "Sajni",
+      "film": "Laapataa Ladies",
+      "year": 2024,
+      "singers": ["Arijit Singh"],
+      "musicDirector": "Ram Sampath",
+      "aliases": [],
+      "popularity": 114,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0e/5f/a4/0e5fa4f9-c67b-31f1-1d1e-4c3e0f86e233/mzaf_15112412104812626230.plus.aac.p.m4a",
+        "providerTrackId": "1730725583",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/sajni/1730725577?i=1730725583&uo=4"
+      }
+    },
+    {
+      "songId": "aaj-ki-raat-stree-2",
+      "title": "Aaj Ki Raat",
+      "film": "Stree 2",
+      "year": 2024,
+      "singers": ["Madhubanti Bagchi", "Divya Kumar", "Sachin-Jigar"],
+      "musicDirector": "Sachin-Jigar",
+      "aliases": [],
+      "popularity": 115,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/71/53/54/71535490-31fe-a429-8113-4dbded06dd4d/mzaf_12311178644671562356.plus.aac.p.m4a",
+        "providerTrackId": "1759100524",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/aaj-ki-raat-from-stree-2/1759100523?i=1759100524&uo=4"
+      }
+    },
+    {
+      "songId": "tauba-tauba-bad-newz",
+      "title": "Tauba Tauba",
+      "film": "Bad Newz",
+      "year": 2024,
+      "singers": ["Karan Aujla"],
+      "musicDirector": "Karan Aujla",
+      "aliases": [],
+      "popularity": 116,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/8d/63/348d6342-2c35-bf31-8131-2c8b3cfe3c09/mzaf_15374551219149804677.plus.aac.p.m4a",
+        "providerTrackId": "1754562159",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/tauba-tauba-from-bad-newz/1754562143?i=1754562159&uo=4"
+      }
+    },
+    {
+      "songId": "mere-dholna-bhool-bhulaiyaa-2",
+      "title": "Ami Je Tomar 2.0",
+      "film": "Bhool Bhulaiyaa 2",
+      "year": 2022,
+      "singers": ["Arijit Singh", "Shreya Ghoshal"],
+      "musicDirector": "Sandeep Shirodkar",
+      "aliases": ["ami je tomar 2.0", "mere dholna"],
+      "popularity": 117
+    },
+    {
+      "songId": "hare-ram-hare-ram-hello-brother",
+      "title": "Hare Ram Hare Ram",
+      "film": "Hello Brother",
+      "year": 1999,
+      "singers": ["Sonu Nigam", "Shaan", "Hema Sardesai"],
+      "musicDirector": "Himesh Reshammiya",
+      "aliases": ["hare ram hare ram"],
+      "popularity": 118
+    },
+    {
+      "songId": "aankhon-se-tune-yeh-dil-aashiqana",
+      "title": "Aankhon Se Tune Kya Keh Diya",
+      "film": "Ghulam",
+      "year": 1998,
+      "singers": ["Kumar Sanu", "Alka Yagnik"],
+      "musicDirector": "Jatin-Lalit",
+      "aliases": ["aankhon se tune"],
+      "popularity": 119,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/d6/6a/76d66a68-507d-7659-f6a4-a4d89bab5ab4/mzaf_15775683424662039092.plus.aac.p.m4a",
+        "providerTrackId": "1541319751",
+        "durationMs": 30004,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/aankhon-se-tune-kya-keh-diya/1541319750?i=1541319751&uo=4"
+      }
+    },
+    {
+      "songId": "o-o-jaane-jaana-pyaar-kiya-to-darna-kya",
+      "title": "O O Jaane Jaana",
+      "film": "Pyaar Kiya To Darna Kya",
+      "year": 1998,
+      "singers": ["Kamaal Khan"],
+      "musicDirector": "Jatin-Lalit",
+      "aliases": ["o o jaane jaana"],
+      "popularity": 120,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/64/ee/44/64ee4475-4368-3479-6e3e-f458a61579f5/mzaf_6763130105777777559.plus.aac.p.m4a",
+        "providerTrackId": "1140246746",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/o-o-jaane-jaana/1140246733?i=1140246746&uo=4"
+      }
+    },
+    {
+      "songId": "husn-hai-suhana-coolie-no-1",
+      "title": "Husn Hai Suhana",
+      "film": "Coolie No. 1",
+      "year": 1995,
+      "singers": ["Abhijeet Bhattacharya", "Chandana Dixit"],
+      "musicDirector": "Anand-Milind",
+      "aliases": [],
+      "popularity": 121,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cb/1c/f4/cb1cf4bb-2861-9cb8-156d-df005763bb7d/mzaf_14696116579128007722.plus.aac.p.m4a",
+        "providerTrackId": "1536517874",
+        "durationMs": 30004,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/husn-hai-suhana/1536517868?i=1536517874&uo=4"
+      }
+    },
+    {
+      "songId": "tan-tana-tan-judwaa",
+      "title": "Tan Tana Tan",
+      "film": "Judwaa",
+      "year": 1997,
+      "singers": ["Abhijeet Bhattacharya", "Poornima"],
+      "musicDirector": "Anu Malik",
+      "aliases": ["tan tana tan tan tan tara"],
+      "popularity": 122
+    },
+    {
+      "songId": "chura-ke-dil-mera-main-khiladi-tu-anari",
+      "title": "Chura Ke Dil Mera",
+      "film": "Main Khiladi Tu Anari",
+      "year": 1994,
+      "singers": ["Kumar Sanu", "Alka Yagnik"],
+      "musicDirector": "Anu Malik",
+      "aliases": [],
+      "popularity": 123,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/1b/6d/651b6d04-5181-8367-c187-914eb7266765/mzaf_14254664281737349492.plus.aac.p.m4a",
+        "providerTrackId": "1128728590",
+        "durationMs": 30021,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/chura-ke-dil-mera/1128728256?i=1128728590&uo=4"
+      }
+    },
+    {
+      "songId": "tip-tip-barsa-paani-mohra",
+      "title": "Tip Tip Barsa Paani",
+      "film": "Mohra",
+      "year": 1994,
+      "singers": ["Udit Narayan", "Alka Yagnik"],
+      "musicDirector": "Viju Shah",
+      "aliases": ["tip tip barsa pani"],
+      "popularity": 124,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/ba/7f/4d/ba7f4d56-8496-6d9e-5477-7807a451a636/mzaf_12624400071241428077.plus.aac.p.m4a",
+        "providerTrackId": "1128665304",
+        "durationMs": 30018,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/tip-tip-barsa-paani/1128665020?i=1128665304&uo=4"
+      }
+    },
+    {
+      "songId": "tu-cheez-badi-hai-mast-mast-mohra",
+      "title": "Tu Cheez Badi Hai Mast Mast",
+      "film": "Mohra",
+      "year": 1994,
+      "singers": ["Udit Narayan", "Kavita Krishnamurti"],
+      "musicDirector": "Viju Shah",
+      "aliases": ["tu cheez badi hai"],
+      "popularity": 125
+    },
+    {
+      "songId": "satrangi-re-dil-se",
+      "title": "Satrangi Re",
+      "film": "Dil Se..",
+      "year": 1998,
+      "singers": ["Sonu Nigam", "Kavita Krishnamurti", "A R Rahman", "Karsan Sargathia"],
+      "musicDirector": "A R Rahman",
+      "aliases": ["satrangi re"],
+      "popularity": 126
+    },
+    {
+      "songId": "humma-humma-bombay",
+      "title": "Humma Humma",
+      "film": "Bombay",
+      "year": 1995,
+      "singers": ["Remo Fernandes", "Swarnalatha"],
+      "musicDirector": "A R Rahman",
+      "aliases": ["humma humma"],
+      "popularity": 127
+    },
+    {
+      "songId": "muqabala-muqabala-hum-se-hai-muqabala",
+      "title": "Muqabala Muqabala",
+      "film": "Humse Hai Muqabala",
+      "year": 1994,
+      "singers": ["Mano", "Swarnalatha"],
+      "musicDirector": "A R Rahman",
+      "aliases": ["muqabla muqabla old"],
+      "popularity": 128,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/b4/1e/18b41e9e-6635-2756-4d2f-cc19e3f30b0e/mzaf_15005446021405626578.plus.aac.p.m4a",
+        "providerTrackId": "1541081391",
+        "durationMs": 30004,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/muqabala-muqabala/1541081381?i=1541081391&uo=4"
+      }
+    },
+    {
+      "songId": "urvashi-urvashi-humse-hai-muqabala",
+      "title": "Urvashi Urvashi",
+      "film": "Humse Hai Muqabala",
+      "year": 1994,
+      "singers": ["A R Rahman", "Suresh Peters", "Shahul Hameed"],
+      "musicDirector": "A R Rahman",
+      "aliases": [],
+      "popularity": 129,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/07/aa/ca07aa1f-d8d1-72f2-b349-f08e52ec480d/mzaf_7896649195398035887.plus.aac.p.m4a",
+        "providerTrackId": "1541081400",
+        "durationMs": 30004,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/urvashi-urvashi/1541081381?i=1541081400&uo=4"
+      }
+    },
+    {
+      "songId": "chikni-chameli-agneepath",
+      "title": "Chikni Chameli",
+      "film": "Agneepath",
+      "year": 2012,
+      "singers": ["Shreya Ghoshal"],
+      "musicDirector": "Ajay-Atul",
+      "aliases": [],
+      "popularity": 130,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/87/cf/9e/87cf9e46-1506-8b2e-cae6-cca208ed73a5/mzaf_15929163050162402422.plus.aac.p.m4a",
+        "providerTrackId": "609754388",
+        "durationMs": 30016,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/chikni-chameli-from-agneepath/609754188?i=609754388&uo=4"
+      }
+    },
+    {
+      "songId": "abhi-mujh-mein-kahin-agneepath",
+      "title": "Abhi Mujh Mein Kahin",
+      "film": "Agneepath",
+      "year": 2012,
+      "singers": ["Sonu Nigam"],
+      "musicDirector": "Ajay-Atul",
+      "aliases": [],
+      "popularity": 131,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a1/35/0c/a1350c85-d753-5bce-b436-92fc079664c2/mzaf_754651871616106115.plus.aac.p.m4a",
+        "providerTrackId": "604815151",
+        "durationMs": 30003,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/abhi-mujh-mein-kahin-from-agneepath/604815149?i=604815151&uo=4"
+      }
+    },
+    {
+      "songId": "deva-shree-ganesha-agneepath",
+      "title": "Deva Shree Ganesha",
+      "film": "Agneepath",
+      "year": 2012,
+      "singers": ["Ajay Gogawale"],
+      "musicDirector": "Ajay-Atul",
+      "aliases": [],
+      "popularity": 132
+    },
+    {
+      "songId": "bala-shaitan-ka-saala-housefull-4",
+      "title": "Bala",
+      "film": "Housefull 4",
+      "year": 2019,
+      "singers": ["Sohail Sen", "Vishal Dadlani", "Sajid Khan"],
+      "musicDirector": "Sohail Sen",
+      "aliases": ["bala shaitan ka saala"],
+      "popularity": 133
+    },
+    {
+      "songId": "bhangra-ta-sajda-good-newwz",
+      "title": "Bhangra Ta Sajda",
+      "film": "Good Newwz",
+      "year": 2019,
+      "singers": ["Harrdy Sandhu", "Lipi Pan", "Nikhita Gandhi", "Asees Kaur"],
+      "musicDirector": "Tanishk Bagchi",
+      "aliases": [],
+      "popularity": 134
+    },
+    {
+      "songId": "laal-ghaghra-good-newwz",
+      "title": "Laal Ghaghra",
+      "film": "Good Newwz",
+      "year": 2019,
+      "singers": ["Manj Musik", "Herbie Sahara", "Neha Kakkar"],
+      "musicDirector": "Manj Musik",
+      "aliases": [],
+      "popularity": 135
+    },
+    {
+      "songId": "high-heels-te-nachche-ki-and-ka",
+      "title": "High Heels Te Nachche",
+      "film": "Ki & Ka",
+      "year": 2016,
+      "singers": ["Jaz Dhami", "Aditi Singh Sharma", "Arjun Kapoor"],
+      "musicDirector": "Amaal Mallik",
+      "aliases": ["high heels te nachche"],
+      "popularity": 136,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/56/ac/9456acaa-12bc-a0ad-05ba-3c92dc3d0cdb/mzaf_16577563702318022616.plus.aac.p.m4a",
+        "providerTrackId": "1107002694",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/high-heels-te-nachche/1107002453?i=1107002694&uo=4"
+      }
+    },
+    {
+      "songId": "party-all-night-boss",
+      "title": "Party All Night",
+      "film": "Boss",
+      "year": 2013,
+      "singers": ["Yo Yo Honey Singh"],
+      "musicDirector": "Yo Yo Honey Singh",
+      "aliases": [],
+      "popularity": 137,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b1/99/2d/b1992d36-69f9-ea3a-8e68-9902188d4d2d/mzaf_10555862624820278739.plus.aac.p.m4a",
+        "providerTrackId": "1115995518",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/party-all-night/1115994480?i=1115995518&uo=4"
+      }
+    },
+    {
+      "songId": "lungi-dance-the-return-of-khiladi",
+      "title": "Lungi Dance",
+      "film": "The Shaukeens",
+      "year": 2014,
+      "singers": ["Yo Yo Honey Singh"],
+      "musicDirector": "Yo Yo Honey Singh",
+      "aliases": ["lungi dance"],
+      "popularity": 138
+    },
+    {
+      "songId": "angreji-beat-cocktail",
+      "title": "Angreji Beat",
+      "film": "Cocktail",
+      "year": 2012,
+      "singers": ["Honey Singh", "Gippy Grewal"],
+      "musicDirector": "Pritam",
+      "aliases": ["angrezi beat"],
+      "popularity": 139
+    },
+    {
+      "songId": "manali-trance-the-shaukeens",
+      "title": "Manali Trance",
+      "film": "The Shaukeens",
+      "year": 2014,
+      "singers": ["Neha Kakkar", "Yo Yo Honey Singh"],
+      "musicDirector": "Yo Yo Honey Singh",
+      "aliases": [],
+      "popularity": 140,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/dc/a5/3c/dca53c4b-705d-8ab7-aafc-ed4c4c8ac021/mzaf_13762091324897525276.plus.aac.p.m4a",
+        "providerTrackId": "1529449996",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/manali-trance/1529449994?i=1529449996&uo=4"
+      }
+    },
+    {
+      "songId": "desi-girl-dostana",
+      "title": "Desi Girl",
+      "film": "Dostana",
+      "year": 2008,
+      "singers": ["Shankar Mahadevan", "Sunidhi Chauhan", "Vishal Dadlani"],
+      "musicDirector": "Vishal-Shekhar",
+      "aliases": [],
+      "popularity": 141,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b4/58/80/b45880d1-8f73-2281-aedb-384f28e5d76c/mzaf_5076496193019092454.plus.aac.p.m4a",
+        "providerTrackId": "293939865",
+        "durationMs": 30018,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/desi-girl/293939827?i=293939865&uo=4"
+      }
+    },
+    {
+      "songId": "jaane-kyun-dostana",
+      "title": "Jaane Kyun",
+      "film": "Dostana",
+      "year": 2008,
+      "singers": ["Vishal Dadlani"],
+      "musicDirector": "Vishal-Shekhar",
+      "aliases": [],
+      "popularity": 142,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/bd/36/c4bd36a9-0eb3-42d8-f2e0-670eec07bff6/mzaf_18174768095165944377.plus.aac.p.m4a",
+        "providerTrackId": "293939864",
+        "durationMs": 30008,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/jaane-kyun/293939827?i=293939864&uo=4"
+      }
+    },
+    {
+      "songId": "maa-tajdar-e-haram-bajrangi-bhaijaan",
+      "title": "Bhar Do Jholi Meri",
+      "film": "Bajrangi Bhaijaan",
+      "year": 2015,
+      "singers": ["Adnan Sami"],
+      "musicDirector": "Pritam",
+      "aliases": ["bhar do jholi meri"],
+      "popularity": 143,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3c/40/8d/3c408dec-f70d-85bd-b469-093619428a99/mzaf_1430120573432558811.plus.aac.p.m4a",
+        "providerTrackId": "1071855805",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/bhar-do-jholi-meri/1071855794?i=1071855805&uo=4"
+      }
+    },
+    {
+      "songId": "zindagi-kuch-toh-bata-bajrangi-bhaijaan",
+      "title": "Zindagi Kuch Toh Bata",
+      "film": "Bajrangi Bhaijaan",
+      "year": 2015,
+      "singers": ["Jubin Nautiyal", "Pritam"],
+      "musicDirector": "Pritam",
+      "aliases": [],
+      "popularity": 144,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/71/86/937186ef-0ce0-c4e7-13a6-5fbaa51452ee/mzaf_13371937900157620390.plus.aac.p.m4a",
+        "providerTrackId": "1071856301",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/zindagi-kuch-toh-bata/1071855794?i=1071856301&uo=4"
+      }
+    },
+    {
+      "songId": "tu-jo-mila-bajrangi-bhaijaan",
+      "title": "Tu Jo Mila",
+      "film": "Bajrangi Bhaijaan",
+      "year": 2015,
+      "singers": ["Papon"],
+      "musicDirector": "Pritam",
+      "aliases": [],
+      "popularity": 145,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/37/a5/92/37a59273-a004-d6ae-964c-c6ca0537aa89/mzaf_547361140659420623.plus.aac.p.m4a",
+        "providerTrackId": "1071855816",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/tu-jo-mila/1071855794?i=1071855816&uo=4"
+      }
+    },
+    {
+      "songId": "dil-galti-kar-baitha-hai-govinda-naam-mera",
+      "title": "Bijli",
+      "film": "Govinda Naam Mera",
+      "year": 2022,
+      "singers": ["Mika Singh", "Neha Kakkar"],
+      "musicDirector": "Tanishk Bagchi",
+      "aliases": [],
+      "popularity": 146,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/86/90/27/869027a3-7e41-5cfc-0215-b70d0eb6eaa2/mzaf_2252774003091920873.plus.aac.p.m4a",
+        "providerTrackId": "1659855546",
+        "durationMs": 30019,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/bijli/1659855545?i=1659855546&uo=4"
+      }
+    },
+    {
+      "songId": "namo-namo-kedarnath",
+      "title": "Namo Namo",
+      "film": "Kedarnath",
+      "year": 2018,
+      "singers": ["Amit Trivedi"],
+      "musicDirector": "Amit Trivedi",
+      "aliases": [],
+      "popularity": 147,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/fe/10/bc/fe10bc31-9a07-b762-46e9-4ce681f1f676/mzaf_3329714796149381972.plus.aac.p.m4a",
+        "providerTrackId": "1529543281",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/namo-namo/1529543280?i=1529543281&uo=4"
+      }
+    },
+    {
+      "songId": "qaafirana-kedarnath",
+      "title": "Qaafirana",
+      "film": "Kedarnath",
+      "year": 2018,
+      "singers": ["Arijit Singh", "Nikhita Gandhi"],
+      "musicDirector": "Amit Trivedi",
+      "aliases": ["kaafirana"],
+      "popularity": 148,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/69/e1/e3/69e1e3fc-1274-e5b9-6796-85cc75a5ed2e/mzaf_2598805797267697047.plus.aac.p.m4a",
+        "providerTrackId": "1529543285",
+        "durationMs": 29977,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/qaafirana/1529543280?i=1529543285&uo=4"
+      }
+    },
+    {
+      "songId": "manike-mage-hithe-thank-god",
+      "title": "Manike Mage Hithe",
+      "film": "Thank God",
+      "year": 2022,
+      "singers": ["Yohani", "Jubin Nautiyal", "Surya Ragunaathan"],
+      "musicDirector": "Tanishk Bagchi",
+      "aliases": ["manike"],
+      "popularity": 149
+    },
+    {
+      "songId": "satranga-animal",
+      "title": "Satranga",
+      "film": "Animal",
+      "year": 2023,
+      "singers": ["Arijit Singh"],
+      "musicDirector": "Shreyas Puranik",
+      "aliases": [],
+      "popularity": 150,
+      "audio": {
+        "source": "itunes",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f9/c4/db/f9c4db6d-efa0-0b8b-c80a-046b06499f2b/mzaf_3150095649021462379.plus.aac.p.m4a",
+        "providerTrackId": "1718278231",
+        "durationMs": 30000,
+        "verifiedAt": "2026-08-23",
+        "providerUrl": "https://music.apple.com/in/album/satranga/1718278225?i=1718278231&uo=4"
       }
     }
   ]
