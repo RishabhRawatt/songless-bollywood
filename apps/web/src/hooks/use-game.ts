@@ -4,7 +4,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import type { GameMode, GameStateResponse, GuessResponse } from '@bs/shared';
-import { ApiRequestError, apiGet, apiPost } from '../lib/api';
+import { ApiRequestError, apiGet, apiPost, apiUrl } from '../lib/api';
 
 const STORAGE_KEY = 'bs:daily';
 
@@ -76,7 +76,8 @@ export function useGame(): GameController {
     // from the current one would re-download and re-decode the clip on all six
     // attempts. The audio route does not care which token of a game it gets.
     setAudioUrl(
-      (current) => current ?? `/api/audio/${encodeURIComponent(next.sessionToken)}`,
+      (current) =>
+        current ?? apiUrl(`/audio/${encodeURIComponent(next.sessionToken)}`),
     );
   }, []);
 

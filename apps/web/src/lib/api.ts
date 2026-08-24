@@ -17,11 +17,16 @@ export class ApiRequestError extends Error {
 }
 
 const GENERIC = 'Could not reach the game. Check your connection and try again.';
+const API_ORIGIN = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+
+export function apiUrl(path: string): string {
+  return `${API_ORIGIN}/api${path}`;
+}
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`/api${path}`, init);
+    response = await fetch(apiUrl(path), init);
   } catch (cause) {
     // A network failure and an abort look the same here; the caller distinguishes
     // them by checking its own AbortSignal.

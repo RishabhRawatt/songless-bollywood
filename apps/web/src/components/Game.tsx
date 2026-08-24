@@ -3,6 +3,7 @@ import { didWin, unlockedMsFor } from '@bs/shared';
 import { useCatalog } from '../hooks/use-catalog';
 import { useGame } from '../hooks/use-game';
 import { useSnippetPlayer } from '../hooks/use-snippet-player';
+import { apiUrl } from '../lib/api';
 import { AttemptList } from './AttemptList';
 import { RecordDialog } from './RecordDialog';
 import { Reveal } from './Reveal';
@@ -162,7 +163,9 @@ export function Game() {
               // Built from the *current* token, not game.audioUrl's pinned first one:
               // the artwork route refuses a token whose game is not over, and the
               // first token of a game has no attempts on it at all.
-              artworkUrl={`/api/artwork/${encodeURIComponent(state.sessionToken)}`}
+              artworkUrl={apiUrl(
+                `/artwork/${encodeURIComponent(state.sessionToken)}`,
+              )}
               player={player}
               onClose={() => setRevealOpen(false)}
             />
