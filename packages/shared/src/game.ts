@@ -25,6 +25,9 @@ export const MAX_ATTEMPTS = STAGES_MS.length;
  */
 export const MAX_STAGE_MS = Math.max(...STAGES_MS);
 
+/** How many rounds make up one practice session. */
+export const PRACTICE_ROUNDS = 5;
+
 /**
  * Day boundary for the daily puzzle. India Standard Time, not UTC — the
  * audience is Indian and a UTC rollover would change the puzzle at 05:30 local.

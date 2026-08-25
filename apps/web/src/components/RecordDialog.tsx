@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { GameStateResponse } from '@bs/shared';
 import type { SnippetPlayer } from '../hooks/use-snippet-player';
 import { Confetti } from './Confetti';
+import { PlayMark, StopMark } from './Icon';
 import { Reveal } from './Reveal';
 
 /**
@@ -142,7 +143,10 @@ export function RecordDialog({
               else playFull();
             }}
           >
-            {playing ? '■ Stop' : '▶ Play the whole clip'}
+            {playing ? <StopMark /> : <PlayMark />}
+            <span className="button__label">
+              {playing ? 'Stop' : 'Play the whole clip'}
+            </span>
           </button>
 
           {/* Not a live region: it changes four times a second, and announcing that
@@ -152,7 +156,7 @@ export function RecordDialog({
             {clipMs === null ? '' : ` / ${formatClock(clipMs)}`}
           </p>
 
-          <button type="button" className="button" onClick={dismiss}>
+          <button type="button" className="button button--quiet" onClick={dismiss}>
             Close
           </button>
         </div>
@@ -162,7 +166,7 @@ export function RecordDialog({
         </div>
 
         {status === 'failed' ? (
-          <p className="warn" role="status">
+          <p className="notice notice--warn" role="status">
             That clip failed to download, so there is nothing to play. The song is above.
           </p>
         ) : null}

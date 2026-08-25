@@ -13,3 +13,5 @@ apps/api/.audio-cache/
 apps/api/.artwork-cache/
 # Resolver output awaiting human review
 scripts/out/
+.agents/
+skills-lock.json

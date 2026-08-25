@@ -47,9 +47,14 @@ export function findSong(songId: string): CatalogSong | undefined {
   return byId.get(songId);
 }
 
-/** Audio URLs are stripped here so they can never reach the browser. */
+/** Audio URLs and popularity are stripped here so they can never reach the browser.
+ *  Sorted by popularity (ascending, 1 = most popular) so the array index *is* the
+ *  rank for autocomplete tie-breaking — no extra field on the wire.
+ *  See docs/08-roadmap.md for the reasoning. */
 export function publicCatalog(): SongMeta[] {
-  return songs.map(({ popularity: _popularity, audio: _audio, ...meta }) => meta);
+  return [...songs]
+    .sort((a, b) => a.popularity - b.popularity)
+    .map(({ popularity: _popularity, audio: _audio, ...meta }) => meta);
 }
 
 /** Precomputed normalised keys, ready for the autocomplete index. */

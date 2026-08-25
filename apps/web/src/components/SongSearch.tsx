@@ -9,6 +9,10 @@ import type { IndexedSong } from '../lib/search';
  *
  * Two steps on purpose: choosing from the list fills the box, and a second action
  * submits. With six attempts in a day, a misclick is expensive.
+ *
+ * The field is styled as a printed form line on the inlay card. It also now carries a
+ * real <label>: it previously had only a placeholder, which is not an accessible name
+ * and disappears the moment anyone types.
  */
 export function SongSearch({
   index,
@@ -27,6 +31,7 @@ export function SongSearch({
   const [open, setOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const listboxId = useId();
+  const inputId = `${listboxId}-input`;
 
   const results = useMemo(
     () => (selected === null ? searchSongs(index, query) : []),
@@ -87,9 +92,14 @@ export function SongSearch({
 
   return (
     <div className="search">
+      <label className="search__label" htmlFor={inputId}>
+        Your guess
+      </label>
+
       <div className="search__field">
         <input
           ref={inputRef}
+          id={inputId}
           className="search__input"
           type="text"
           role="combobox"
@@ -100,7 +110,7 @@ export function SongSearch({
             activeIndex >= 0 ? `${listboxId}-option-${String(activeIndex)}` : undefined
           }
           autoComplete="off"
-          placeholder="Name that song…"
+          placeholder="Search a song"
           value={query}
           disabled={disabled}
           onChange={(event) => {
@@ -114,6 +124,33 @@ export function SongSearch({
           onFocus={() => setOpen(true)}
         />
 
+        {open && results.length > 0 ? (
+          <ul className="search__list" id={listboxId} role="listbox">
+            {results.map((song, i) => (
+              <li
+                key={song.songId}
+                id={`${listboxId}-option-${String(i)}`}
+                role="option"
+                aria-selected={i === activeIndex}
+                className={`search__option${i === activeIndex ? ' is-active' : ''}`}
+                // mousedown rather than click: click fires after the input's blur,
+                // which would already have closed the list out from under the cursor.
+                onMouseDown={(event) => {
+                  event.preventDefault();
+                  choose(song);
+                }}
+              >
+                <span className="search__title">{song.title}</span>
+                <span className="search__film">
+                  {song.film} · {song.year}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+
+      <div className="search__actions">
         <button
           type="button"
           className="button button--primary"
@@ -122,35 +159,15 @@ export function SongSearch({
         >
           Guess
         </button>
-        <button type="button" className="button" disabled={disabled} onClick={onSkip}>
+        <button
+          type="button"
+          className="button button--quiet"
+          disabled={disabled}
+          onClick={onSkip}
+        >
           Skip
         </button>
       </div>
-
-      {open && results.length > 0 ? (
-        <ul className="search__list" id={listboxId} role="listbox">
-          {results.map((song, i) => (
-            <li
-              key={song.songId}
-              id={`${listboxId}-option-${String(i)}`}
-              role="option"
-              aria-selected={i === activeIndex}
-              className={`search__option${i === activeIndex ? ' is-active' : ''}`}
-              // mousedown rather than click: click fires after the input's blur,
-              // which would already have closed the list out from under the cursor.
-              onMouseDown={(event) => {
-                event.preventDefault();
-                choose(song);
-              }}
-            >
-              <span className="search__title">{song.title}</span>
-              <span className="search__film">
-                {song.film} · {song.year}
-              </span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
     </div>
   );
 }

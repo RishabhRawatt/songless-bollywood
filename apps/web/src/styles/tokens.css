@@ -1,11 +1,32 @@
 /*
- * Design tokens from docs/06-design-direction.md. Values are committed now so
- * the palette lives in one place. The .game rules below are provisional Phase 1
- * scaffolding for the loop; Phase 3 implements the real interface.
+ * The inlay card.
+ *
+ * Implements docs/06-design-direction.md: a paper card on a deeper paper ground, with
+ * process-ink accents, condensed film-poster display type, and the reel window as the
+ * signature element. Replaces the provisional Phase 1 scaffolding this file used to
+ * hold.
+ *
+ * Craft rules come from .agents/skills/minimalist-ui and
+ * .agents/skills/redesign-existing-projects: ultra-flat surfaces, hairline dividers,
+ * shadows tinted with the palette rather than black, no gradients, no glyph icons,
+ * motion only through transform and opacity.
+ *
+ * Where those skills and the design doc disagree, the doc wins — CLAUDE.md makes it
+ * binding. So the palette stays warm paper and process inks rather than the skills'
+ * bone-white-and-pastel canvas, and the faces stay Khand / Mulish / Space Mono rather
+ * than Geist and Playfair.
+ *
+ * One deliberate omission: no grain or noise overlay. Both skills suggest texture to
+ * avoid sterile flatness, but a noise layer is the most recognisable tell of a
+ * generated design, and the card already gets its life from the dark reel cut-out
+ * against cream and from the printed rules. Flat and crisp is also what was asked for.
  */
+
 :root {
   color-scheme: light;
 
+  /* The seven documented hexes. Every other colour in this file is mixed from
+     these, so the palette cannot drift. */
   --paper: #efe6d2;
   --ink: #1f1b16;
   --marigold: #f2a81d;
@@ -16,16 +37,47 @@
      correct, and marigold could not do that while same-film was also marigold. */
   --leaf: #1a7a4a;
 
+  /* Derived surfaces. The ground is the desk the card lies on — a deeper step of
+     the same hue, never a jump to a dark grey, which would read as a copy-paste
+     accident in an otherwise warm page. */
+  --ground: color-mix(in srgb, var(--paper) 84%, var(--tape));
+  /* Replaces the raw #fff the search field and dropdown used to sit on. A cool
+     white next to warm paper was the one place two grey families met. */
+  --paper-lit: color-mix(in srgb, var(--paper) 55%, #fff);
+
+  --ink-muted: color-mix(in srgb, var(--ink) 64%, var(--paper));
+  --ink-faint: color-mix(in srgb, var(--ink) 38%, var(--paper));
+  --rule: color-mix(in srgb, var(--ink) 16%, transparent);
+  --rule-soft: color-mix(in srgb, var(--ink) 9%, transparent);
+
+  /* Tinted with ink rather than pure black, and kept ultra-diffuse. The old dialog
+     shadow was black at 35%, which is the generic drop shadow both skills reject. */
+  --shadow-card: 0 1px 2px rgb(31 27 22 / 4%), 0 1.5rem 3rem rgb(31 27 22 / 8%);
+  --shadow-lift: 0 0.75rem 2rem rgb(31 27 22 / 12%);
+
+  /* Peacock is AA-borderline as text on paper, so links use a deeper mix of it.
+     As a focus ring against paper it is fine, which is what the doc specifies. */
+  --link: color-mix(in srgb, var(--peacock) 80%, var(--ink));
+
   --verdict-correct: var(--leaf);
   --verdict-same-film: var(--marigold);
   --verdict-same-singer: var(--peacock);
   --verdict-wrong: var(--vermilion);
-  --verdict-skipped: #c9bfa8;
+  --verdict-skipped: color-mix(in srgb, var(--tape) 34%, var(--paper));
 
-  /* Phase 3 loads Khand, Mulish and Anek Devanagari. Stacks degrade sanely. */
+  /* Loaded in index.html. Until this pass nothing loaded them and Khand fell
+     through to Arial Narrow, so the whole type identity was a fallback stack. */
   --font-display: 'Khand', 'Arial Narrow', system-ui, sans-serif;
   --font-body: 'Mulish', system-ui, -apple-system, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  /* A named scale, so nothing has to reach for an arbitrary 9999. */
+  --z-card: 1;
+  --z-overlay: 2;
+  --z-dropdown: 20;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --tap: 180ms;
 }
 
 * {
@@ -34,224 +86,825 @@
 
 body {
   margin: 0;
-  background: var(--paper);
+  /* The ground, not the card: this is what shows in the overscroll gutter. */
+  background: var(--ground);
   color: var(--ink);
   font-family: var(--font-body);
+  font-size: 1rem;
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.game {
-  max-width: 34rem;
-  margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
+/* ---------------------------------------------------------------------------
+ * The card
+ * --------------------------------------------------------------------------- */
+
+.page {
+  /* dvh rather than vh: iOS Safari's toolbar makes vh jump mid-scroll. */
+  min-height: 100dvh;
+  display: grid;
+  place-items: start center;
+  padding: clamp(0rem, 4vw, 2.5rem) clamp(0rem, 3vw, 2rem);
 }
 
-.game__header h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 8vw, 3.25rem);
-  letter-spacing: -0.01em;
+.inlay {
+  position: relative;
+  z-index: var(--z-card);
+  width: 100%;
+  /* Portrait, roughly 3:4 at desktop, from the width plus the printed margin
+     rather than a hard aspect-ratio — a forced ratio would clip a card that grows
+     when the reveal opens. */
+  max-width: 30rem;
+  /* Asymmetric on purpose: bottom needs more than top to look optically even. */
+  padding: clamp(1.4rem, 5.5vw, 2.1rem) clamp(1.2rem, 5vw, 2rem)
+    clamp(2rem, 7vw, 2.8rem);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  box-shadow: var(--shadow-card);
+  animation: card-settle 620ms var(--ease-out) both;
+}
+
+/* The hairline crop rule. Real inlay cards carry a printed margin and a trim line,
+   and this is the trim line — quiet, because the reel is the signature. */
+.inlay::before {
+  content: '';
+  position: absolute;
+  inset: 0.5rem;
+  border: 1px solid var(--rule-soft);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* Full-bleed on a phone, as the design doc asks. The card stops pretending to be a
+   card when it is the entire screen: no radius, no side borders, no drop shadow. */
+@media (width <= 30rem) {
+  .inlay {
+    min-height: 100dvh;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none;
+  }
+}
+
+@keyframes card-settle {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Wordmark and side label
+ * --------------------------------------------------------------------------- */
+
+.inlay__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: clamp(1.1rem, 4vw, 1.5rem);
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 11vw, 3.6rem);
+  /* Khand is condensed, so the two lines can sit almost on top of each other the
+     way a stacked poster title does. */
+  line-height: 0.84;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
 }
 
-.game__mode {
-  margin: 0 0 1.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.7;
+/* The loud process ink, spent on the identity rather than on gameplay state. A
+   marigold block with paper knocked out of it is the header of a T-Series inlay.
+   Keeping it here is also what lets marigold mean exactly one thing elsewhere:
+   the same-film verdict. */
+.wordmark__line--knock {
+  padding: 0.02em 0.3em 0.06em;
+  margin-left: -0.06em;
+  background: var(--marigold);
+  color: var(--ink);
 }
+
+.inlay__side {
+  margin: 0 0 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+ * The reel window — the signature element
+ *
+ * Two spools in a cut-out. The supply spool starts full and the take-up spool fills
+ * as attempts burn, and the side timing beneath reprints the unlocked duration. It is
+ * the progress bar, the attempt counter and the duration display in one object.
+ * --------------------------------------------------------------------------- */
+
+.reel {
+  margin-bottom: clamp(1.1rem, 4vw, 1.5rem);
+}
+
+.reel__window {
+  --spool: clamp(2.9rem, 13vw, 3.5rem);
+  --reel-inset: clamp(1rem, 6vw, 2rem);
+
+  position: relative;
+  height: clamp(4.6rem, 19vw, 5.4rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--reel-inset);
+  overflow: hidden;
+  background: var(--tape);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  /* An inner shadow, so the window reads as a recess cut into the card. Not the
+     drop shadow the audit rejects — this one describes depth that is really there
+     in the object being drawn. */
+  box-shadow: inset 0 1px 4px rgb(31 27 22 / 50%);
+}
+
+/* The exposed ribbon running between the spools. Painted before the spools, which
+   are opaque and mask it, so it appears to terminate at each spool's edge. */
+.reel__tape {
+  position: absolute;
+  left: var(--reel-inset);
+  right: var(--reel-inset);
+  top: calc(50% - 1px);
+  height: 2px;
+  background: color-mix(in srgb, var(--ink) 55%, var(--paper));
+}
+
+.reel__spool {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--spool);
+  height: var(--spool);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tape);
+  /* One cell, so the wound tape and the hub stack instead of forming two rows. */
+  grid-template-areas: 'spool';
+  animation: reel-cue 1.1s var(--ease-out) both;
+}
+
+.reel__spool > * {
+  grid-area: spool;
+}
+
+/* Wound magnetic tape: darker than the shell interior, which is how a reel actually
+   looks through the window. At --wound 0 it shrinks to exactly the hub and disappears
+   behind it, so an empty spool shows only its hub. */
+.reel__wound {
+  width: calc(38% + 62% * var(--wound));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: width 480ms var(--ease-out);
+}
+
+.reel__hub {
+  position: relative;
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+/* The spindle hole. */
+.reel__hub::before {
+  content: '';
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: var(--tape);
+}
+
+/* One drive notch. A featureless disc rotating shows nothing, so this is the mark
+   that makes the spin legible. */
+.reel__hub::after {
+  content: '';
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: 14%;
+  height: 30%;
+  transform: translateX(-50%);
+  background: var(--tape);
+}
+
+@keyframes reel-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* The page-load cue from the design doc's motion section: the tape is briefly cued,
+   then everything goes still until a guess moves it. */
+@keyframes reel-cue {
+  from {
+    transform: rotate(-140deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.reel--turning .reel__spool {
+  animation: reel-spin 2.4s linear infinite;
+}
+
+.reel__timing {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.55rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.reel__side {
+  flex: 0 0 auto;
+}
+
+/* The reprinted duration is the one figure that changes, so it is the one that
+   carries full ink weight. */
+.reel__span {
+  flex: 1 1 auto;
+  text-align: center;
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.reel__arrow {
+  color: var(--ink-faint);
+  padding-inline: 0.1em;
+}
+
+.reel__count {
+  flex: 0 0 auto;
+}
+
+/* ---------------------------------------------------------------------------
+ * Buttons
+ * --------------------------------------------------------------------------- */
 
 .button {
-  font: inherit;
-  padding: 0.55rem 1rem;
-  border: 2px solid var(--tape);
-  border-radius: 2px;
-  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.6rem 1.05rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
   color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
   cursor: pointer;
+  transition:
+    background-color var(--tap) ease,
+    border-color var(--tap) ease,
+    color var(--tap) ease,
+    transform var(--tap) ease;
+}
+
+.button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+/* Physical press feedback. Transform only, so nothing reflows. */
+.button:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .button:disabled {
-  opacity: 0.4;
+  color: var(--ink-faint);
+  border-color: var(--rule);
   cursor: not-allowed;
 }
 
 .button--primary {
-  background: var(--tape);
+  background: var(--ink);
   color: var(--paper);
 }
 
+.button--primary:hover:not(:disabled) {
+  background: var(--tape);
+}
+
+.button--primary:disabled {
+  background: color-mix(in srgb, var(--ink) 22%, var(--paper));
+  color: color-mix(in srgb, var(--paper) 70%, var(--ink));
+  border-color: transparent;
+}
+
+.button--quiet {
+  border-color: color-mix(in srgb, var(--ink) 32%, transparent);
+}
+
+.button--quiet:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+/* The transport control. Ink rather than marigold: marigold is the same-film verdict,
+   and a large fill of it beside the verdict rows would dilute the one thing that
+   colour is supposed to say. Presence comes from size, the display face, and the
+   printed keyline inside the block. */
 .button--play {
   width: 100%;
-  padding: 1rem;
+  min-height: 3.4rem;
+  padding: 0.7rem 1rem;
   font-family: var(--font-display);
-  font-size: 1.5rem;
-  background: var(--marigold);
-  border-color: var(--tape);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paper) 22%, transparent);
 }
 
-.player__status {
-  margin: 0.5rem 0 1.5rem;
-  font-size: 0.9rem;
-  opacity: 0.75;
+.button--play:hover:not(:disabled) {
+  background: var(--tape);
 }
 
-.attempts {
+.button--play:disabled {
+  background: color-mix(in srgb, var(--ink) 20%, var(--paper));
+  color: color-mix(in srgb, var(--paper) 62%, var(--ink));
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.button__label {
+  /* Khand's uppercase sits slightly high in its box next to the mark. */
+  transform: translateY(0.03em);
+}
+
+.mark {
+  flex: 0 0 auto;
+}
+
+/* ---------------------------------------------------------------------------
+ * Transport deck
+ * --------------------------------------------------------------------------- */
+
+.deck {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: clamp(1.2rem, 4.5vw, 1.6rem);
+}
+
+.deck__status {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  /* Reserves the line so a status change never nudges the track list. */
+  min-height: 1.1rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * The track listing
+ *
+ * No boxes. A printed listing separates its lines with rules, and the verdict is a
+ * spine mark plus a word — never colour alone, because same-film's marigold and
+ * wrong's vermilion are one hue apart for a red-green deficient player.
+ * --------------------------------------------------------------------------- */
+
+.tracks {
   list-style: none;
-  margin: 0 0 1.5rem;
+  margin: 0 0 clamp(1.3rem, 5vw, 1.75rem);
   padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.track {
   display: grid;
-  gap: 0.35rem;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: baseline;
+  gap: 0.7rem;
+  min-height: 2.6rem;
+  padding: 0.6rem 0.5rem 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--rule-soft);
+  /* The spine mark. inset box-shadow rather than a border, so a row gaining a
+     verdict does not shift its own text sideways. */
+  box-shadow: inset 3px 0 0 var(--fill, transparent);
+  transition: background-color 320ms ease;
+  animation: track-in 460ms var(--ease-out) both;
+  animation-delay: calc(var(--index) * 55ms);
 }
 
-.attempt {
-  display: grid;
-  grid-template-columns: 3rem 1fr auto;
-  gap: 0.75rem;
-  align-items: center;
-  min-height: 2.5rem;
-  padding: 0.35rem 0.6rem;
-  border: 1px solid color-mix(in srgb, var(--tape) 20%, transparent);
-  border-left: 6px solid color-mix(in srgb, var(--tape) 20%, transparent);
-  border-radius: 2px;
+@keyframes track-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
 }
 
-/* The colour is a reinforcement, never the message: docs/06-design-direction.md
-   requires the verdict word regardless, since same-film and wrong are one hue apart. */
-.attempt--correct,
-.attempt--same_film,
-.attempt--same_singer,
-.attempt--wrong,
-.attempt--skipped {
-  border-left-color: var(--fill);
-  background: color-mix(in srgb, var(--fill) 16%, transparent);
-}
-
-.attempt--correct {
+.track--correct {
   --fill: var(--verdict-correct);
 }
-.attempt--same_film {
+.track--same_film {
   --fill: var(--verdict-same-film);
 }
-.attempt--same_singer {
+.track--same_singer {
   --fill: var(--verdict-same-singer);
 }
-.attempt--wrong {
+.track--wrong {
   --fill: var(--verdict-wrong);
 }
-.attempt--skipped {
+.track--skipped {
   --fill: var(--verdict-skipped);
 }
 
-.attempt__stage {
-  opacity: 0.6;
-  font-size: 0.8rem;
+/* A tint, not a colour code. The word beside it is what carries the meaning. */
+.track--correct,
+.track--same_film,
+.track--same_singer,
+.track--wrong,
+.track--skipped {
+  background: color-mix(in srgb, var(--fill) 11%, transparent);
 }
 
-.attempt__verdict {
+.track__no {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.track:not(.track--blank) .track__no {
+  color: var(--ink-muted);
+}
+
+.track__main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+/* Khand sets the wordmark and the track titles and nothing else. */
+.track__guess {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.08rem;
+  line-height: 1.15;
+  letter-spacing: 0.005em;
+  overflow-wrap: anywhere;
+}
+
+/* Dot leaders, the way a printed track listing runs a title out to its timing. On a
+   blank row they run the whole width, which is what makes an unused row read as an
+   unprinted line rather than a component that failed to load. */
+.track__leader {
+  flex: 1 1 auto;
+  min-width: 0.9rem;
+  height: 0;
+  border-bottom: 1px dotted var(--rule);
+  transform: translateY(-0.3em);
+}
+
+.track__verdict {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
+  /* Ink, not the verdict hue. The design doc is explicit that marigold is a fill
+     behind ink and never text on paper, and a hue-coded word would fail the same
+     colour-blindness test the word exists to pass. */
+  color: var(--ink);
 }
 
-.search {
+/* The one exception, and the reason it is one: a win should read as a stamp rather
+   than a status pill. Leaf at full saturation with paper knocked out clears AA. */
+.track--correct .track__verdict {
+  padding: 0.12rem 0.4rem 0.05rem;
+  background: var(--leaf);
+  color: var(--paper);
+  border-radius: 1px;
+}
+
+.track--skipped .track__guess,
+.track--skipped .track__verdict {
+  color: var(--ink-muted);
+}
+
+.track__stage {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+ * Guess field
+ * --------------------------------------------------------------------------- */
+
+.search__label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* The positioning context for the dropdown. */
+.search__field {
   position: relative;
 }
 
-.search__field {
-  display: flex;
-  gap: 0.5rem;
+.search__input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 0.8rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--paper-lit);
+  border: 1px solid color-mix(in srgb, var(--ink) 42%, transparent);
+  border-radius: 2px;
+  transition:
+    border-color var(--tap) ease,
+    background-color var(--tap) ease;
 }
 
-.search__input {
-  flex: 1 1 auto;
-  min-width: 0;
-  font: inherit;
-  padding: 0.55rem 0.7rem;
-  border: 2px solid var(--tape);
-  border-radius: 2px;
-  background: #fff;
-  color: var(--ink);
+.search__input::placeholder {
+  color: var(--ink-faint);
+}
+
+.search__input:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ink) 62%, transparent);
+}
+
+.search__input:focus {
+  border-color: var(--ink);
+  outline: none;
+}
+
+.search__input:disabled {
+  background: color-mix(in srgb, var(--paper) 88%, var(--tape));
+  color: var(--ink-faint);
+  cursor: not-allowed;
 }
 
 .search__list {
   position: absolute;
-  z-index: 2;
+  z-index: var(--z-dropdown);
+  top: calc(100% + 0.3rem);
   left: 0;
   right: 0;
-  margin: 0.25rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
-  max-height: 16rem;
+  max-height: 15rem;
   overflow-y: auto;
-  background: #fff;
-  border: 2px solid var(--tape);
+  background: var(--paper-lit);
+  border: 1px solid var(--ink);
   border-radius: 2px;
+  box-shadow: var(--shadow-lift);
 }
 
 .search__option {
   display: flex;
   flex-direction: column;
-  padding: 0.45rem 0.7rem;
+  gap: 0.05rem;
+  padding: 0.5rem 0.8rem;
   cursor: pointer;
+  border-bottom: 1px solid var(--rule-soft);
+  /* Reserves the marker slot, so highlighting a row does not move its text. */
+  box-shadow: inset 3px 0 0 transparent;
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.search__option:last-child {
+  border-bottom: 0;
 }
 
 .search__option.is-active,
 .search__option:hover {
-  background: color-mix(in srgb, var(--marigold) 35%, transparent);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  /* Marigold as a fill, which is the one way the design doc permits it. */
+  box-shadow: inset 3px 0 0 var(--marigold);
+}
+
+.search__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.2;
 }
 
 .search__film {
-  font-size: 0.8rem;
-  opacity: 0.7;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
-.reveal {
-  margin-top: 2rem;
-  border-top: 2px solid var(--tape);
-  padding-top: 1rem;
-}
-
-.reveal h2 {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  margin: 0 0 0.5rem;
-}
-
-.reveal__song {
-  font-size: 1.15rem;
-  margin: 0 0 0.25rem;
-}
-
-.reveal__credits {
-  margin: 0 0 1rem;
-  opacity: 0.75;
-  font-size: 0.9rem;
-}
-
-/* Sentence and button on one line, so the button reads as a footnote to the
-   reveal rather than as the next thing you are supposed to do. */
-.game__again {
+.search__actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   gap: 0.5rem;
-  margin-top: 1rem;
+  margin-top: 0.7rem;
+}
+
+/* Guess is the action; skip is the escape hatch, and the widths say so. */
+.search__actions .button--primary {
+  flex: 2 1 0;
+}
+
+.search__actions .button--quiet {
+  flex: 1 1 0;
 }
 
 /* ---------------------------------------------------------------------------
- * The reveal dialog. Provisional like everything else above it: Phase 3 owns the
- * real thing, and docs/06-design-direction.md records that this deliberately uses a
- * record rather than the cassette reel it otherwise commits to.
+ * Notices
+ * --------------------------------------------------------------------------- */
+
+.notice {
+  margin: 0 0 0.85rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.notice--warn {
+  padding-left: 0.7rem;
+  box-shadow: inset 2px 0 0 var(--vermilion);
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------------------
+ * The reveal
+ * --------------------------------------------------------------------------- */
+
+.reveal {
+  margin-top: clamp(1.2rem, 4.5vw, 1.6rem);
+  padding-top: clamp(1rem, 4vw, 1.3rem);
+  border-top: 1px solid var(--rule);
+}
+
+/* A stamp, not a status pill: full-saturation fill with paper knocked out, and set
+   very slightly off-square, because a stamp pressed by hand never lands straight.
+   That tilt is the one liberty taken in this file. */
+.reveal__stamp {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  padding: 0.14rem 0.55rem 0.06rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--vermilion);
+  border-radius: 1px;
+  transform: rotate(-1.2deg);
+}
+
+.reveal--won .reveal__stamp {
+  background: var(--leaf);
+}
+
+.reveal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.65rem, 7.5vw, 2.15rem);
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+
+.reveal__film {
+  margin: 0.2rem 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.reveal__year {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+  padding-left: 0.1rem;
+}
+
+.reveal__credits {
+  display: grid;
+  gap: 0.3rem;
+  margin: 1rem 0 0;
+}
+
+.reveal__credit {
+  display: grid;
+  grid-template-columns: 4.4rem 1fr;
+  gap: 0.7rem;
+  align-items: baseline;
+}
+
+.reveal__credit dt {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.reveal__credit dd {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.reveal__out {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--tap) ease;
+}
+
+.reveal__out:hover {
+  color: var(--ink);
+}
+
+/* Sentence and buttons stacked, so the buttons read as a footnote to the reveal
+   rather than as the next thing you are supposed to do. */
+.inlay__again {
+  margin-top: 1.3rem;
+}
+
+.inlay__tomorrow {
+  margin: 0 0 0.6rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.inlay__again-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * The reveal dialog.
+ *
+ * docs/06-design-direction.md records that this deliberately uses a record rather
+ * than the cassette reel the rest of the design commits to, and leaves the choice
+ * open. This pass restyles it and does not settle that argument.
  *
  * The <dialog> itself is the whole viewport and transparent — the card inside it is
  * what looks like a dialog. That is what lets the confetti canvas cover the screen
  * rather than being clipped to the card, and it makes "click outside to close" a
  * plain target check.
  * --------------------------------------------------------------------------- */
+
 .record[open] {
   display: grid;
   place-items: center;
@@ -281,7 +934,7 @@ body {
   /* Above the card, not merely on the backdrop around it. On a phone the card is
      nearly the full width, so a canvas painted under it is a burst nobody sees.
      pointer-events: none is what keeps that safe. */
-  z-index: 2;
+  z-index: var(--z-overlay);
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -289,7 +942,7 @@ body {
 
 .record__card {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-card);
   /* Its own stacking context, so nothing inside it (the sleeve, say) can climb over
      the confetti canvas. */
   isolation: isolate;
@@ -299,11 +952,12 @@ body {
      bounding box grows by 41%, and scrollable overflow counts the rotated box — so an
      auto x-overflow makes a scrollbar that appears and vanishes twice per turn. */
   overflow: hidden auto;
-  padding: 1rem;
+  padding: 1.3rem;
   background: var(--paper);
-  border: 2px solid var(--tape);
-  border-radius: 2px;
-  box-shadow: 0 1.25rem 2.5rem rgb(31 27 22 / 35%);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: var(--shadow-card);
+  animation: card-settle 420ms var(--ease-out) both;
 }
 
 /* Sleeve and disc side by side, the disc pulled back under the sleeve so it reads as
@@ -312,19 +966,21 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1rem;
+  margin-bottom: 1.2rem;
 }
 
 .record__sleeve {
   position: relative;
-  z-index: 2;
+  z-index: var(--z-overlay);
   flex: 0 0 auto;
   width: 56%;
   aspect-ratio: 1;
   overflow: hidden;
-  background: #fff;
-  border: 2px solid var(--tape);
-  box-shadow: 0.15rem 0.15rem 0 var(--tape);
+  background: var(--paper-lit);
+  border: 1px solid var(--ink);
+  /* A hard offset rather than a blur: this is a printed shadow, the kind a sleeve
+     is drawn with on a card, not a simulated light source. */
+  box-shadow: 0.2rem 0.2rem 0 color-mix(in srgb, var(--ink) 22%, transparent);
 }
 
 .record__cover {
@@ -338,26 +994,31 @@ body {
 .record__cover--drawn {
   display: grid;
   align-content: center;
-  gap: 0.35rem;
-  padding: 0.75rem;
+  gap: 0.3rem;
+  padding: 0.8rem;
   text-align: center;
   background: var(--paper);
 }
 
 .record__drawn-title {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  line-height: 1.1;
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
 .record__drawn-film {
-  font-size: 0.8rem;
-  opacity: 0.7;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
 .record__disc {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-card);
   flex: 0 0 auto;
   /* Sized so the rotated bounding box (×1.41) stays inside the sleeve's height and
      inside the card's padding box. Bigger than this and the spin starts pushing the
@@ -374,7 +1035,7 @@ body {
       #17130f 1.5px 3.5px
     ),
     #17130f;
-  box-shadow: 0 0.2rem 0.6rem rgb(31 27 22 / 45%);
+  box-shadow: 0 0.2rem 0.6rem rgb(31 27 22 / 40%);
 }
 
 .record__label {
@@ -385,8 +1046,11 @@ body {
   border-radius: 50%;
   background: var(--marigold);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 /* The spindle hole. */
@@ -409,34 +1073,20 @@ body {
   animation: record-spin 1.8s linear infinite;
 }
 
-/* Explicit rather than leaning on the global rule at the bottom of this file: an
-   infinite animation squashed to 0.01ms still repaints. docs/06-design-direction.md
-   puts this in the quality floor. */
-@media (prefers-reduced-motion: reduce) {
-  .record__stage--spinning .record__disc {
-    animation: none;
-  }
-}
-
 /* The card supplies its own separation, so the reveal drops its rule — and sets a
    step smaller, because in here it is one part of a dialog rather than the page. */
 .record__card .reveal {
   margin-top: 0;
-  border-top: 0;
   padding-top: 0;
-  font-size: 0.95rem;
+  border-top: 0;
 }
 
-.record__card .reveal h2 {
-  font-size: 1.4rem;
+.record__card .reveal__title {
+  font-size: clamp(1.5rem, 6.5vw, 1.75rem);
 }
 
-.record__card .reveal__song {
-  font-size: 1.05rem;
-}
-
-.record__card .reveal p {
-  margin-bottom: 0.5rem;
+.record__card .reveal__credits {
+  margin-top: 0.8rem;
 }
 
 .record__controls {
@@ -444,26 +1094,27 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
-  margin: 1rem 0 0.75rem;
+  margin: 1.2rem 0 0.75rem;
 }
 
-.record__controls .button {
-  min-height: 44px;
+.record__controls .button--primary {
+  flex: 1 1 auto;
 }
 
 .record__time {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  opacity: 0.75;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .record__progress {
-  height: 4px;
+  height: 3px;
   overflow: hidden;
   border-radius: 2px;
-  background: color-mix(in srgb, var(--tape) 20%, transparent);
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
 }
 
 .record__progress-played {
@@ -473,20 +1124,220 @@ body {
   transition: width 250ms linear;
 }
 
+/* ---------------------------------------------------------------------------
+ * Practice session — progress dots and score card
+ * --------------------------------------------------------------------------- */
+
+.practice-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: clamp(0.8rem, 3vw, 1.1rem);
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--rule-soft);
+  border-radius: 2px;
+}
+
+.practice-progress__label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.practice-progress__dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.practice-progress__dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-faint);
+  background: transparent;
+  transition: background-color 320ms ease, border-color 320ms ease;
+}
+
+.practice-progress__dot--current {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.practice-progress__dot--won {
+  background: var(--leaf);
+  border-color: var(--leaf);
+}
+
+.practice-progress__dot--lost {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+.practice-progress__inline-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+}
+
+/* The score card — shown after all five practice rounds. */
+
+.score-card {
+  animation: card-settle 420ms var(--ease-out) both;
+}
+
+.score-card__stamp {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  padding: 0.14rem 0.55rem 0.06rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper);
+  border-radius: 1px;
+  transform: rotate(-1.2deg);
+}
+
+.score-card__stamp--great {
+  background: var(--leaf);
+}
+
+.score-card__stamp--okay {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+.score-card__stamp--rough {
+  background: var(--vermilion);
+}
+
+.score-card__score {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 16vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.score-card__score-sep {
+  color: var(--ink-faint);
+  padding-inline: 0.08em;
+}
+
+.score-card__quip {
+  margin: 0.7rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.score-card__breakdown {
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.score-card__round {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.5rem 0.4rem;
+  border-bottom: 1px solid var(--rule-soft);
+  box-shadow: inset 3px 0 0 var(--fill, transparent);
+}
+
+.score-card__round--won {
+  --fill: var(--leaf);
+}
+
+.score-card__round--lost {
+  --fill: var(--vermilion);
+}
+
+.score-card__round--won,
+.score-card__round--lost {
+  background: color-mix(in srgb, var(--fill) 8%, transparent);
+}
+
+.score-card__round-icon {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.score-card__round--won .score-card__round-icon {
+  color: var(--leaf);
+}
+
+.score-card__round--lost .score-card__round-icon {
+  color: var(--vermilion);
+}
+
+.score-card__round-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.score-card__round-film {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.score-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.3rem;
+}
+
+.score-card__actions .button--primary {
+  flex: 2 1 0;
+}
+
+.score-card__actions .button--quiet {
+  flex: 1 1 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Utilities and the quality floor
+ * --------------------------------------------------------------------------- */
+
 .mono,
 code {
   font-family: var(--font-mono);
   font-size: 0.9em;
-}
-
-.warn {
-  border-left: 3px solid var(--vermilion);
-  padding-left: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 
 :focus-visible {
   outline: 2px solid var(--peacock);
   outline-offset: 2px;
+}
+
+/* Paper cannot hold a peacock ring against ink at 2px offset, so the ring on a
+   filled control sits just outside the block instead. */
+.button--primary:focus-visible,
+.button--play:focus-visible {
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -495,5 +1346,21 @@ code {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  /* Explicit rather than leaning on the rule above: an infinite animation squashed
+     to 0.01ms still repaints every frame. The design doc puts both of these in the
+     quality floor — tape position changes instantly and the timing reprints, and the
+     information is identical either way. */
+  .record__stage--spinning .record__disc,
+  .reel--turning .reel__spool,
+  .reel__spool {
+    animation: none !important;
+  }
+
+  .inlay,
+  .track,
+  .record__card {
+    animation: none !important;
   }
 }
