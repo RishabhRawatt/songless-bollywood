@@ -127,7 +127,7 @@ const QUIPS: Record<number, readonly string[]> = {
  * A random quip for the given score. Pure fun — `Math.random` is fine here
  * because this is flavour text, not security.
  */
-export function randomQuip(correct: number, total: number): string {
+export function randomQuip(correct: number, total: number): string|undefined {
   // Normalise to 5-round scale if total ever changes.
   const bracket = total === 0 ? 0 : Math.round((correct / total) * 5);
   const clamped = Math.min(Math.max(bracket, 0), 5);
