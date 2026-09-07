@@ -28,6 +28,17 @@ export const MAX_STAGE_MS = Math.max(...STAGES_MS);
 /** How many rounds make up one practice session. */
 export const PRACTICE_ROUNDS = 5;
 
+/** Decade filter options for practice mode. `null` range = no filter. */
+export const DECADES = [
+  { key: 'all', label: 'All Decades', minYear: null, maxYear: null },
+  { key: 'classics', label: 'Classics', minYear: 1950, maxYear: 1989 },
+  { key: '90s', label: '90s', minYear: 1990, maxYear: 1999 },
+  { key: '2000s', label: '2000s', minYear: 2000, maxYear: 2009 },
+  { key: '2010s+', label: '2010s+', minYear: 2010, maxYear: 2099 },
+] as const;
+
+export type DecadeKey = (typeof DECADES)[number]['key'];
+
 /**
  * Day boundary for the daily puzzle. India Standard Time, not UTC — the
  * audience is Indian and a UTC rollover would change the puzzle at 05:30 local.

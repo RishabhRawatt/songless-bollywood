@@ -7,7 +7,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PRACTICE_ROUNDS } from '@bs/shared';
-import type { GameStateResponse } from '@bs/shared';
+import type { DecadeKey, GameStateResponse } from '@bs/shared';
 import { useGame } from './use-game';
 import type { GameController } from './use-game';
 
@@ -25,6 +25,10 @@ export type PracticeSession = {
   sessionFinished: boolean;
   /** The inner game controller for the current round. */
   game: GameController;
+  /** The currently selected decade filter. */
+  decade: DecadeKey;
+  /** Set the decade filter for the next session. */
+  setDecade: (decade: DecadeKey) => void;
   /** Advance to the next round after the current one finishes. */
   nextRound: () => void;
   /** Start a fresh session from round 1. */
@@ -36,6 +40,7 @@ export function usePracticeSession(): PracticeSession {
   const [round, setRound] = useState(1);
   const [results, setResults] = useState<RoundResult[]>([]);
   const [sessionFinished, setSessionFinished] = useState(false);
+  const [decade, setDecade] = useState<DecadeKey>('all');
 
   // Track whether we already recorded this round's result so a re-render does
   // not push a duplicate when `game.state?.finished` stays true.
@@ -63,22 +68,24 @@ export function usePracticeSession(): PracticeSession {
     if (round >= PRACTICE_ROUNDS) return;
     recordedRef.current = null;
     setRound((r) => r + 1);
-    game.startPractice();
-  }, [round, game]);
+    game.startPractice(decade);
+  }, [round, game, decade]);
 
   const restart = useCallback(() => {
     recordedRef.current = null;
     setRound(1);
     setResults([]);
     setSessionFinished(false);
-    game.startPractice();
-  }, [game]);
+    game.startPractice(decade);
+  }, [game, decade]);
 
   return {
     round,
     results,
     sessionFinished,
     game,
+    decade,
+    setDecade,
     nextRound,
     restart,
   };

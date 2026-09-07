@@ -1,11 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PRACTICE_ROUNDS, didWin, unlockedMsFor } from '@bs/shared';
 import { useCatalog } from '../hooks/use-catalog';
 import { useGame } from '../hooks/use-game';
 import { usePracticeSession } from '../hooks/use-practice-session';
 import { useSnippetPlayer } from '../hooks/use-snippet-player';
 import { apiUrl } from '../lib/api';
+import { recordResult } from '../lib/stats';
 import { AttemptList } from './AttemptList';
+import { DecadePicker } from './DecadePicker';
 import { PlayMark, StopMark } from './Icon';
 import { PracticeProgress } from './PracticeProgress';
 import { PracticeScoreCard } from './PracticeScoreCard';
@@ -13,6 +15,7 @@ import { RecordDialog } from './RecordDialog';
 import { ReelWindow } from './ReelWindow';
 import { Reveal } from './Reveal';
 import { SongSearch } from './SongSearch';
+import { StatsPanel } from './StatsPanel';
 
 /**
  * Orchestration only: which of the screen states in docs/02-game-design.md we are
@@ -56,6 +59,26 @@ export function Game() {
   const [revealOpen, setRevealOpen] = useState(false);
   const openedForRef = useRef<string | null>(null);
   const sawLiveGameRef = useRef(false);
+
+  // ---------------------------------------------------------------------------
+  // Stats recording — fire once per finished game.
+  // ---------------------------------------------------------------------------
+  const recordedStatsRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (state === null || !finished) return;
+    if (recordedStatsRef.current === state.sessionToken) return;
+    recordedStatsRef.current = state.sessionToken;
+
+    recordResult({
+      dayIndex: state.dayIndex,
+      attemptsUsed: state.attempts.length,
+      won,
+      mode: state.mode === 'daily' ? 'daily' : 'practice',
+      timestamp: Date.now(),
+    });
+  }, [finished, state, won]);
+
 
   // The dialog opens itself once per game *finished while the page was open*, and
   // dismissing it is final until the player asks for it again.
@@ -134,9 +157,14 @@ export function Game() {
           </p>
         </header>
 
-        {/* Practice progress dots */}
+        {/* Practice progress dots + decade filter */}
         {isPracticeRoundActive ? (
-          <PracticeProgress round={practice.round} results={practice.results} />
+          <>
+            <PracticeProgress round={practice.round} results={practice.results} />
+            {practice.round === 1 && !finished ? (
+              <DecadePicker selected={practice.decade} onChange={practice.setDecade} />
+            ) : null}
+          </>
         ) : null}
 
         {game.error === null ? null : <p className="notice notice--warn">{game.error}</p>}
@@ -224,6 +252,7 @@ export function Game() {
         {finished && state?.answer != null ? (
           <>
             <Reveal answer={state.answer} attemptsUsed={attemptsUsed} won={won} />
+
             <div className="inlay__again">
               {/* Practice mode: "Next Song" or the final-round message */}
               {isPracticeRoundDone ? (
@@ -264,6 +293,9 @@ export function Game() {
                 </>
               ) : null}
             </div>
+
+            {/* Stats panel — shown after every finished game */}
+            <StatsPanel mode={state.mode === 'daily' ? 'daily' : undefined} />
 
             {revealOpen ? (
               <RecordDialog

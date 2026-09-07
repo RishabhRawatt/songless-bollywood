@@ -3,7 +3,7 @@
  * it is over — the answer. No more than that is ever in the browser.
  */
 import { useCallback, useEffect, useState } from 'react';
-import type { GameMode, GameStateResponse, GuessResponse } from '@bs/shared';
+import type { DecadeKey, GameMode, GameStateResponse, GuessResponse } from '@bs/shared';
 import { ApiRequestError, apiGet, apiPost, apiUrl } from '../lib/api';
 
 const STORAGE_KEY = 'bs:daily';
@@ -53,7 +53,7 @@ export type GameController = {
   busy: boolean;
   guess: (songId: string) => void;
   skip: () => void;
-  startPractice: () => void;
+  startPractice: (decade?: DecadeKey) => void;
   startDaily: () => void;
 };
 
@@ -61,7 +61,7 @@ export function useGame(): GameController {
   const [state, setState] = useState<GameStateResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [request, setRequest] = useState<{ mode: GameMode; epoch: number }>({
+  const [request, setRequest] = useState<{ mode: GameMode; epoch: number; decade?: DecadeKey }>({
     mode: 'daily',
     epoch: 0,
   });
@@ -104,6 +104,8 @@ export function useGame(): GameController {
             stored === null
               ? '/game/daily'
               : `/game/daily?token=${encodeURIComponent(stored.sessionToken)}`;
+        } else if (request.decade !== undefined && request.decade !== 'all') {
+          path = `/game/practice?decade=${encodeURIComponent(request.decade)}`;
         }
 
         adopt(await apiGet<GameStateResponse>(path, controller.signal));
@@ -153,7 +155,8 @@ export function useGame(): GameController {
     guess: useCallback((songId: string) => send('/guess', { songId }), [send]),
     skip: useCallback(() => send('/skip', {}), [send]),
     startPractice: useCallback(
-      () => setRequest((r) => ({ mode: 'practice', epoch: r.epoch + 1 })),
+      (decade?: DecadeKey) =>
+        setRequest((r) => ({ mode: 'practice', epoch: r.epoch + 1, decade })),
       [],
     ),
     startDaily: useCallback(

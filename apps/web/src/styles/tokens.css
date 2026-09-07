@@ -1318,6 +1318,159 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
+ * Stats panel — guess distribution bars and headline counters
+ * --------------------------------------------------------------------------- */
+
+.stats {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.stats__empty {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.stats__headline {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.stats__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3rem;
+}
+
+.stats__number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.stats__label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.stats__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.stats__bars {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.stats__row {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.stats__row-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats__bar-track {
+  height: 1.2rem;
+  position: relative;
+}
+
+.stats__bar-fill {
+  height: 100%;
+  min-width: 1.2rem;
+  border-radius: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: 0.3rem;
+  transition: width 400ms var(--ease-out);
+}
+
+.stats__bar-fill--won {
+  background: var(--leaf);
+}
+
+.stats__bar-fill--lost {
+  background: var(--vermilion);
+}
+
+.stats__bar-count {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--paper);
+}
+
+
+/* ---------------------------------------------------------------------------
+ * Decade picker — pill selector for practice era filter
+ * --------------------------------------------------------------------------- */
+
+.decade-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: clamp(0.6rem, 2.5vw, 0.9rem);
+}
+
+.decade-picker__pill {
+  padding: 0.28rem 0.65rem 0.22rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  background: transparent;
+  border: 1px solid var(--rule-soft);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.decade-picker__pill:hover {
+  border-color: var(--ink-faint);
+  color: var(--ink);
+}
+
+.decade-picker__pill--active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.decade-picker__pill--active:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------------------------------------------------------------------------
  * Utilities and the quality floor
  * --------------------------------------------------------------------------- */
 

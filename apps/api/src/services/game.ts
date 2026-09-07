@@ -6,8 +6,8 @@
  * safe to hand over, and the answer is not, in any field, in any shape.
  */
 import { randomInt } from 'node:crypto';
-import { STAGES_MS, computeVerdict, isGameFinished } from '@bs/shared';
-import type { Attempt, GameStateResponse, GuessResponse } from '@bs/shared';
+import { STAGES_MS, DECADES, computeVerdict, isGameFinished } from '@bs/shared';
+import type { Attempt, DecadeKey, GameStateResponse, GuessResponse } from '@bs/shared';
 import { config } from '../config';
 import { GameError } from '../errors';
 import { findSong, playableCatalog } from './catalog';
@@ -97,8 +97,22 @@ export function startDaily(existingToken?: string): GameStateResponse {
   });
 }
 
-export function startPractice(): GameStateResponse {
-  const song = playableCatalog[randomInt(Math.max(playableCatalog.length, 1))];
+export function startPractice(decade?: DecadeKey): GameStateResponse {
+  let pool = playableCatalog;
+
+  if (decade !== undefined && decade !== 'all') {
+    const decadeConfig = DECADES.find((d) => d.key === decade);
+    if (decadeConfig !== undefined && decadeConfig.minYear !== null && decadeConfig.maxYear !== null) {
+      const { minYear, maxYear } = decadeConfig;
+      pool = playableCatalog.filter((s) => s.year >= minYear && s.year <= maxYear);
+    }
+  }
+
+  if (pool.length === 0) {
+    throw new GameError('INTERNAL', 'No songs available for that decade. Try a different filter.', 404);
+  }
+
+  const song = pool[randomInt(Math.max(pool.length, 1))];
   if (song === undefined) throw new GameError('INTERNAL', NO_SONGS, 503);
 
   return issue({

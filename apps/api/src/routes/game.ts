@@ -1,9 +1,12 @@
 import { Router } from 'express';
-import { guessRequestSchema, skipRequestSchema } from '@bs/shared';
+import { guessRequestSchema, skipRequestSchema, DECADES } from '@bs/shared';
+import type { DecadeKey } from '@bs/shared';
 import { GameError, sendError } from '../errors';
 import { applyGuess, applySkip, startDaily, startPractice } from '../services/game';
 
 export const gameRouter = Router();
+
+const validDecades = new Set<string>(DECADES.map((d) => d.key));
 
 /** Routes parse and shape; services decide. See docs/07-conventions.md. */
 
@@ -18,9 +21,12 @@ gameRouter.get('/game/daily', (req, res) => {
   }
 });
 
-gameRouter.get('/game/practice', (_req, res) => {
+gameRouter.get('/game/practice', (req, res) => {
   try {
-    res.json(startPractice());
+    const raw = req.query['decade'];
+    const decade =
+      typeof raw === 'string' && validDecades.has(raw) ? (raw as DecadeKey) : undefined;
+    res.json(startPractice(decade));
   } catch (error) {
     sendError(res, error);
   }
